@@ -7,49 +7,49 @@ const searchData = [
     title: 'Home',
     description: 'Go to the welcome page',
     path: '/',
-    keywords: ['home', 'cv', 'resume', 'start', 'welcome', 'portfolio', 'eliyas', 'eliyas siyum', 'backend developer', 'django', 'web developer'],
+    keywords: ['home', 'cv', 'resume', 'start', 'welcome', 'portfolio', 'eliyas', 'eliyas siyum biratu', 'software engineer', 'spring boot', 'django'],
   },
   {
     title: 'About',
     description: 'Learn more about me and my background',
-    path: '/about',
-    keywords: ['about', 'background', 'education', 'bio', 'profile', 'cv', 'resume', 'eliyas', 'siyum', 'backend developer', 'software engineer', 'astu'],
-  },
-  {
-    title: 'Education',
-    description: 'View my educational background',
-    path: '/education',
-    keywords: ['education', 'university', 'degree', 'school', 'software engineering', 'astu', 'adama', 'ethiopia', 'matric', 'oda bisil'],
-  },
-  {
-    title: 'Experience',
-    description: 'Check out my professional experience',
-    path: '/experience',
-    keywords: ['experience', 'work', 'career', 'internships', 'django', 'rest api', 'networking', 'oromia seed enterprise', 'insa', 'backend developer'],
+    path: '/#about',
+    keywords: ['about', 'background', 'education', 'bio', 'profile', 'cv', 'resume', 'eliyas', 'siyum', 'biratu', 'software engineer', 'astu', 'distinction', 'leetcode', 'codeforces', 'afaan oromo', 'amharic'],
   },
   {
     title: 'Skills',
     description: 'Explore my technical skills and expertise',
-    path: '/skills',
-    keywords: ['skills', 'technologies', 'programming', 'languages', 'frameworks', 'django', 'python', 'postgresql', 'aws', 'react', 'javascript'],
+    path: '/#skills',
+    keywords: ['skills', 'technologies', 'spring boot', 'microservices', 'django', 'fastapi', 'laravel', 'python', 'php', 'java', 'postgresql', 'mysql', 'aws', 'yegara', 'react', 'nextjs', 'typescript', 'linux', 'wireshark', 'rag'],
+  },
+  {
+    title: 'Experience',
+    description: 'Check out my professional experience',
+    path: '/#experience',
+    keywords: ['experience', 'work', 'career', 'ola trading', 'super administrator', 'e-school', 'addis-ethioharvard', 'school-of-success', 'internships', 'erp', 'django', 'networking', 'oromia seed enterprise', 'ose', 'insa'],
   },
   {
     title: 'Projects',
     description: 'View my portfolio of projects',
-    path: '/projects',
-    keywords: ['projects', 'portfolio', 'work', 'github', 'django', 'chatbot', 'skill-swap', 'course marketplace', 'machine learning'],
+    path: '/#projects',
+    keywords: ['projects', 'portfolio', 'erp', 'fleet', 'e-school', 'addis-ethioharvard', 'school-of-success', 'rag', 'ai assistant', 'fastapi', 'smarttasker', 'smart-task-ai', 'skill swap', 'linux', 'wireshark', 'ethio-harvard', 'attendance', 'medical', 'afaan oromo', 'image captioning'],
   },
   {
-    title: 'Certificate',
-    description: 'University degree in Software Engineering',
-    path: '/certificates',
-    keywords: ['certificate', 'university', 'degree', 'astu', 'software engineering', 'bsc', 'graduation', 'academic'],
+    title: 'Education',
+    description: 'View my educational background',
+    path: '/#education',
+    keywords: ['education', 'university', 'degree', 'school', 'software engineering', 'astu', 'distinction', 'exit exam', 'cgpa', 'matric', 'oda bisil', '475'],
+  },
+  {
+    title: 'Achievements',
+    description: 'Academic distinction, exit exam, and 500+ LeetCode/CF',
+    path: '/#achievements',
+    keywords: ['achievements', 'certificate', 'university', 'degree', 'astu', 'software engineering', 'bsc', 'distinction', '2026', 'exit exam', 'leetcode', 'codeforces'],
   },
   {
     title: 'Contact',
     description: 'Get in touch with me',
-    path: '/contact',
-    keywords: ['contact', 'email', 'message', 'connect', 'hire', 'collaboration', 'job', 'opportunity', 'whatsapp'],
+    path: '/#contact',
+    keywords: ['contact', 'email', 'message', 'connect', 'hire', 'collaboration', 'job', 'opportunity', 'whatsapp', 'leetcode', 'addis ababa'],
   },
 ]
 
@@ -112,12 +112,13 @@ const SearchDialog = () => {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center space-x-2 px-3 py-1.5 theme-text-muted hover:theme-text transition-colors theme-card rounded-lg"
+        className="flex items-center space-x-2 px-2.5 py-1.5 theme-text-muted hover:theme-text transition-colors border border-[var(--color-border)] hover:border-[var(--color-border-strong)] rounded-md"
+        aria-label="Open search"
       >
         <Search className="w-4 h-4" />
-        <span className="text-sm hidden sm:block">Search ...</span>
-        <span className="hidden md:flex items-center space-x-1 px-1.5 py-0.5 text-xs bg-white/10 rounded">
-          <Command className="w-3 h-3" />
+        <span className="text-xs hidden sm:block">Search</span>
+        <span className="hidden md:flex items-center space-x-0.5 px-1.5 py-0.5 text-[11px] font-mono-meta border border-[var(--color-border)] rounded">
+          <Command className="w-2.5 h-2.5" />
           <span>K</span>
         </span>
       </button>
@@ -128,22 +129,22 @@ const SearchDialog = () => {
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div className="min-h-screen px-4 text-center">
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
+          className="fixed inset-0 bg-[#0b1524]/60 transition-opacity"
           onClick={() => setIsOpen(false)}
         />
-        <div className="inline-block w-full max-w-2xl mt-24 text-left align-middle transition-all transform">
-          <div className="relative theme-card rounded-xl shadow-2xl bg-[var(--color-bg-elevated)]">
+        <div className="inline-block w-full max-w-2xl mt-24 text-left align-middle">
+          <div className="relative border border-[var(--color-border-strong)] rounded-lg bg-[var(--color-bg)]">
             <div className="flex items-center px-4 border-b border-[var(--color-border)]">
-              <Search className="w-5 h-5 theme-text-muted" />
+              <Search className="w-4 h-4 theme-text-muted" />
               <input
                 type="text"
-                placeholder="Search pages..."
-                className="w-full px-4 py-4 theme-text bg-transparent border-0 focus:outline-none focus:ring-0"
+                placeholder="Search pages, skills, or projects..."
+                className="w-full px-3.5 py-3.5 theme-text bg-transparent border-0 focus:outline-none focus:ring-0 text-sm"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 autoFocus
               />
-              <div className="flex items-center space-x-1 px-1.5 py-0.5 text-xs text-gray-400 bg-white/10 rounded">
+              <div className="flex items-center px-1.5 py-0.5 text-xs font-mono-meta theme-text-subtle border border-[var(--color-border)] rounded">
                 <span>Esc</span>
               </div>
             </div>
@@ -152,11 +153,11 @@ const SearchDialog = () => {
               {results.length === 0 ? (
                 <div className="p-4 text-sm theme-text-muted">No results found.</div>
               ) : (
-                <div className="py-2">
+                <div className="divide-y divide-[var(--color-border)]">
                   {results.map((result, index) => (
                     <button
                       key={result.path}
-                      className={`w-full px-4 py-3 text-left hover:bg-[var(--color-accent-soft)] flex items-center justify-between ${
+                      className={`w-full px-4 py-3 text-left hover:bg-[var(--color-accent-soft)] flex items-center justify-between transition-colors ${
                         index === selectedIndex ? 'bg-[var(--color-accent-soft)]' : ''
                       }`}
                       onClick={() => {
@@ -165,11 +166,11 @@ const SearchDialog = () => {
                       }}
                     >
                       <div>
-                        <div className="theme-text font-medium">{result.title}</div>
-                        <div className="text-sm theme-text-muted">{result.description}</div>
+                        <div className="theme-text font-medium text-sm">{result.title}</div>
+                        <div className="text-xs theme-text-muted mt-0.5">{result.description}</div>
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 text-gray-400 ${
+                        className={`w-4 h-4 theme-accent ${
                           index === selectedIndex ? 'opacity-100' : 'opacity-0'
                         }`}
                       />

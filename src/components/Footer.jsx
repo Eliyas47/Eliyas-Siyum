@@ -1,33 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { Github, Linkedin, Mail, Phone, Code2 } from 'lucide-react'
 import { CONTACT_INFO } from '@/config/contact'
 import ProfileAvatar from './ProfileAvatar'
 
 const pageLinks = [
   { name: 'Home', path: '/' },
-  { name: 'About', path: '/about' },
-  { name: 'Education', path: '/education' },
-  { name: 'Experience', path: '/experience' },
-  { name: 'Skills', path: '/skills' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'Certificates', path: '/certificates' },
-  { name: 'Contact', path: '/contact' },
+  { name: 'About', path: '/#about' },
+  { name: 'Skills', path: '/#skills' },
+  { name: 'Experience', path: '/#experience' },
+  { name: 'Projects', path: '/#projects' },
+  { name: 'Education', path: '/#education' },
+  { name: 'Achievements', path: '/#achievements' },
+  { name: 'Contact', path: '/#contact' },
 ]
 
 const Footer = () => {
   return (
     <footer className="site-footer mt-auto border-t border-[var(--color-border)]">
-      <div className="absolute inset-0 theme-nav backdrop-blur-xl pointer-events-none" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 py-10 sm:py-12">
-          <div className="space-y-4 text-center sm:text-left">
+          <div className="space-y-3 text-center sm:text-left">
             <Link to="/" className="inline-flex items-center gap-2.5 justify-center sm:justify-start">
               <ProfileAvatar size="nav" />
-              <span className="text-lg font-bold theme-text">Eliyas Siyum</span>
+              <span className="font-editorial text-lg font-semibold theme-text">Eliyas Siyum</span>
             </Link>
-            <p className="text-sm theme-text-muted max-w-xs mx-auto sm:mx-0">
-              Software Engineering student at Adama Science and Technology University, Ethiopia.
+            <p className="text-sm theme-text-muted max-w-xs mx-auto sm:mx-0 leading-relaxed">
+              Software Engineer (BSc Software Engineering, Distinction 2026 — ASTU) based in Addis Ababa, Ethiopia.
             </p>
           </div>
 
@@ -75,6 +73,9 @@ const Footer = () => {
             <div className="flex justify-center sm:justify-start gap-4">
               <a href={CONTACT_INFO.github} target="_blank" rel="noopener noreferrer" className="theme-text-muted hover:theme-text transition-colors p-2" aria-label="GitHub">
                 <Github className="w-5 h-5" />
+              </a>
+              <a href={CONTACT_INFO.leetcode} target="_blank" rel="noopener noreferrer" className="theme-text-muted hover:theme-text transition-colors p-2" aria-label="LeetCode">
+                <Code2 className="w-5 h-5" />
               </a>
               <a href={CONTACT_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="theme-text-muted hover:theme-text transition-colors p-2" aria-label="LinkedIn">
                 <Linkedin className="w-5 h-5" />

@@ -5,20 +5,21 @@ const SkillMarquee = () => {
   const items = [...HIGHLIGHT_SKILLS, ...HIGHLIGHT_SKILLS];
 
   return (
-    <div className="marquee-wrap w-full overflow-hidden py-4">
+    <div className="w-full overflow-hidden py-3.5">
       <motion.div
-        className="marquee-track flex gap-3 w-max"
+        className="flex items-center gap-6 w-max"
         animate={{ x: ["0%", "-50%"] }}
         transition={{
-          x: { repeat: Infinity, repeatType: "loop", duration: 28, ease: "linear" },
+          x: { repeat: Infinity, repeatType: "loop", duration: 36, ease: "linear" },
         }}
       >
         {items.map((skill, index) => (
           <span
             key={`${skill}-${index}`}
-            className="marquee-pill shrink-0 px-4 py-2 rounded-full text-sm font-medium"
+            className="shrink-0 inline-flex items-center gap-6 font-mono-meta text-xs sm:text-sm theme-text-muted tracking-wide"
           >
-            {skill}
+            <span>{skill}</span>
+            <span className="theme-accent" aria-hidden="true">/</span>
           </span>
         ))}
       </motion.div>

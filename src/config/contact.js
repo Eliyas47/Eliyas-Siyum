@@ -7,10 +7,11 @@ export const CONTACT_INFO = {
   email: 'eliassiyoum55@gmail.com',
   phone: '+251910937423',
   whatsapp: '+251947216155',
-  location: 'Adama, Oromia, Ethiopia',
+  location: 'Addis Ababa, Ethiopia',
   timezone: 'EAT (UTC+3)',
   github: 'https://github.com/Eliyas47',
   linkedin: 'https://www.linkedin.com/in/eliyas-siyum-699b97250',
+  leetcode: 'https://leetcode.com/u/Eliyas23',
   twitter: '@Gods_Student1',
 }
 

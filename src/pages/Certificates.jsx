@@ -1,121 +1,117 @@
-import { motion } from "framer-motion";
-import { Award, GraduationCap, MapPin, Calendar, BookOpen } from "lucide-react";
+import { MapPin, Calendar, BookOpen, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import ExpandableSection from "@/components/ExpandableSection";
 import UniversityImage from "@/components/UniversityImage";
 import astuImg from "@/assets/education/astu.jpg";
+import graduationPortrait from "@/assets/profile/graduation-portrait.jpg";
 import resumePdf from "@/assets/files/cv_pdf/Eliyas_Siyum_Resume.pdf";
 
 const certificate = {
-  title: "Bachelor of Science in Software Engineering",
+  title: "Bachelor of Science in Software Engineering (Distinction)",
   institution: "Adama Science and Technology University (ASTU)",
   location: "Adama, Oromia, Ethiopia",
-  period: "2022 — Present",
-  grade: "CGPA: 3.34 / 4.0",
+  period: "Graduated 2026",
+  grade: "CGPA: 3.33 / 4.0 · Major GPA: 3.47 · National Exit Exam: 71.25%",
   preview:
-    "Final-year Software Engineering student at ASTU — my university degree is my primary academic credential.",
+    "Graduated with Distinction (2026) in BSc Software Engineering from ASTU, achieving a 3.33 CGPA, 3.47 major GPA, and 71.25% on the National Exit Exam.",
   description:
-    "Coursework spans software development, data structures, databases, operating systems, networking, AI, and machine learning — preparing me for professional backend and full-stack engineering roles.",
+    "Focus areas include backend systems, databases, networking, and AI/ML — preparing me for enterprise software engineering, microservices architecture, and network security roles.",
   highlights: [
-    "Software Development",
-    "DSA",
-    "Database Systems",
-    "Operating Systems",
-    "Networks",
-    "AI & ML",
+    "Distinction (2026)",
+    "CGPA 3.33 · Major GPA 3.47",
+    "National Exit Exam: 71.25%",
+    "Backend Systems",
+    "Databases",
+    "Networking & AI/ML",
   ],
 };
 
 const Certificates = () => {
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-4xl mx-auto pb-20">
+    <div className="min-h-screen pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto pb-24">
       <ScrollAnimation>
-        <motion.div
-          className="flex items-center gap-3 mb-6"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <Award className="w-8 h-8 theme-text" />
-          <h2 className="text-4xl font-bold gradient-text">Academic Certificate</h2>
-        </motion.div>
+        <p className="section-label">Credentials</p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold theme-text mb-8">
+          Academic Certificate
+        </h1>
       </ScrollAnimation>
 
       <ScrollAnimation>
-        <motion.article
-          className="theme-card rounded-2xl overflow-hidden card-glow"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <article className="border border-[var(--color-border)] rounded-md overflow-hidden bg-[var(--color-surface)]">
           <UniversityImage src={astuImg} alt={certificate.institution} />
 
-          <div className="p-6 sm:p-8">
-            <div className="flex items-start gap-3 mb-4">
-              <div
-                className="p-3 rounded-xl shrink-0"
-                style={{ background: "var(--color-accent-soft)" }}
-              >
-                <GraduationCap
-                  className="w-7 h-7"
-                  style={{ color: "var(--color-accent)" }}
+          <div className="p-6 sm:p-8 grid md:grid-cols-[200px,1fr] gap-6 sm:gap-8 items-start">
+            <div className="w-full max-w-[200px]">
+              <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+                <img
+                  src={graduationPortrait}
+                  alt="Eliyas Siyum Biratu — ASTU Graduation"
+                  className="w-full aspect-[3/4] object-cover object-top"
                 />
               </div>
-              <div>
-                <h3 className="text-xl sm:text-2xl font-bold theme-text">
-                  {certificate.title}
-                </h3>
-                <p className="theme-text-muted font-medium mt-1">
-                  {certificate.institution}
-                </p>
-              </div>
+              <p className="mt-2 font-mono-meta text-[11px] uppercase tracking-wider theme-text-subtle">
+                Class of 2026 · ASTU
+              </p>
             </div>
 
-            <ExpandableSection preview={certificate.preview}>
-              <div className="flex flex-wrap gap-3 text-sm theme-text-muted mb-4">
-                <span className="flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 shrink-0" />
-                  {certificate.location}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <Calendar className="w-4 h-4 shrink-0" />
-                  {certificate.period}
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4 shrink-0" />
-                  {certificate.grade}
-                </span>
-              </div>
-
-              <p className="theme-text-muted leading-relaxed mb-4">
-                {certificate.description}
+            <div>
+              <p className="font-mono-meta text-xs uppercase tracking-wider theme-accent mb-2">
+                {certificate.period}
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-3xl font-semibold theme-text mb-1">
+                {certificate.title}
+              </h2>
+              <p className="theme-text-muted font-medium mb-5">
+                {certificate.institution}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-5">
-                {certificate.highlights.map((item) => (
-                  <span key={item} className="skill-tag">
-                    {item}
+              <ExpandableSection preview={certificate.preview}>
+                <div className="flex flex-wrap gap-4 text-xs font-mono-meta theme-text-subtle mb-4 pt-3 border-t border-[var(--color-border)]">
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 shrink-0" />
+                    {certificate.location}
                   </span>
-                ))}
-              </div>
+                  <span className="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 shrink-0" />
+                    {certificate.period}
+                  </span>
+                  <span className="flex items-center gap-1.5 theme-text">
+                    <BookOpen className="w-3.5 h-3.5 shrink-0 theme-accent" />
+                    {certificate.grade}
+                  </span>
+                </div>
 
-              <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--color-border)]">
-                <a
-                  href={resumePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary text-sm"
-                >
-                  View Academic Record (CV)
-                </a>
-                <Link to="/education" className="btn-secondary text-sm">
-                  Full Education Details
-                </Link>
-              </div>
-            </ExpandableSection>
+                <p className="theme-text-muted text-sm sm:text-[15px] leading-relaxed mb-5">
+                  {certificate.description}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {certificate.highlights.map((item) => (
+                    <span key={item} className="skill-tag">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-4 border-t border-[var(--color-border)]">
+                  <a
+                    href={resumePdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary text-sm"
+                  >
+                    View Academic Record (CV)
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                  <Link to="/education" className="btn-secondary text-sm">
+                    Full Education Details
+                  </Link>
+                </div>
+              </ExpandableSection>
+            </div>
           </div>
-        </motion.article>
+        </article>
       </ScrollAnimation>
     </div>
   );

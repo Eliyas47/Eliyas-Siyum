@@ -3,14 +3,14 @@ import { createContext, useContext, useMemo, useState } from 'react'
 const NavigationContext = createContext(null)
 
 export const NAV_ITEMS = [
-  { path: '/', label: 'Home' },
-  { path: '/about', label: 'About' },
-  { path: '/education', label: 'Education' },
-  { path: '/experience', label: 'Experience' },
-  { path: '/skills', label: 'Skills' },
-  { path: '/projects', label: 'Projects' },
-  { path: '/certificates', label: 'Certificates' },
-  { path: '/contact', label: 'Contact' },
+  { path: '/', sectionId: 'home', label: 'Home' },
+  { path: '/#about', sectionId: 'about', label: 'About' },
+  { path: '/#skills', sectionId: 'skills', label: 'Skills' },
+  { path: '/#experience', sectionId: 'experience', label: 'Experience' },
+  { path: '/#projects', sectionId: 'projects', label: 'Projects' },
+  { path: '/#education', sectionId: 'education', label: 'Education' },
+  { path: '/#achievements', sectionId: 'achievements', label: 'Achievements' },
+  { path: '/#contact', sectionId: 'contact', label: 'Contact' },
 ]
 
 export function NavigationProvider({ children }) {

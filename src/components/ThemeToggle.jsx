@@ -9,16 +9,15 @@ const ThemeToggle = () => {
     <motion.button
       type="button"
       onClick={toggleTheme}
-      className="theme-toggle p-2 rounded-lg"
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      title={theme === "dark" ? "Light mode" : "Dark mode"}
+      className="theme-toggle p-2 rounded-md"
+      whileTap={{ scale: 0.96 }}
+      aria-label={theme === "dark" ? "Switch to editorial ivory theme" : "Switch to deep blue dark theme"}
+      title={theme === "dark" ? "Editorial Ivory" : "Deep Blue Dark"}
     >
       {theme === "dark" ? (
-        <Sun className="w-5 h-5" aria-hidden="true" />
+        <Sun className="w-4 h-4" aria-hidden="true" />
       ) : (
-        <Moon className="w-5 h-5" aria-hidden="true" />
+        <Moon className="w-4 h-4" aria-hidden="true" />
       )}
     </motion.button>
   );

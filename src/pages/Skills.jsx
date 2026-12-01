@@ -1,59 +1,50 @@
 import { ScrollAnimation } from "@/components/ScrollAnimation";
 import { SKILL_CATEGORIES } from "@/data/skills";
-import { motion } from "framer-motion";
 
 const Skills = () => {
   return (
-    <div className="min-h-screen pt-20 px-4 max-w-6xl mx-auto pb-20">
+    <div className="min-h-screen pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-24">
       <ScrollAnimation>
-        <motion.h2
-          className="text-4xl font-bold mb-4 gradient-text"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
+        <p className="section-label">Technical Stack</p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold theme-text mb-4">
           Technical Skills
-        </motion.h2>
+        </h1>
       </ScrollAnimation>
 
       <ScrollAnimation>
         <p className="theme-text-muted mb-12 max-w-2xl leading-relaxed">
-          A complete overview of my technical stack — from programming languages
-          and backend systems to deployment, testing, machine learning, and
-          professional soft skills.
+          A complete index of my engineering stack — spanning backend frameworks
+          (Spring Boot, Django, FastAPI, Laravel), frontend UIs, Linux &amp; network
+          security, cloud deployment, ERP/school administration, and AI integration.
         </p>
       </ScrollAnimation>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
         {SKILL_CATEGORIES.map((group, index) => {
           const Icon = group.icon;
+          const num = String(index + 1).padStart(2, "0");
           return (
             <ScrollAnimation key={group.category}>
-              <motion.article
-                className="theme-card rounded-2xl p-6 card-glow"
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: index * 0.04 }}
-              >
-                <div className="flex items-center gap-3 mb-5">
-                  <div
-                    className="p-2.5 rounded-xl"
-                    style={{ background: "var(--color-accent-soft)" }}
-                  >
-                    <Icon className="w-5 h-5" style={{ color: "var(--color-accent)" }} />
+              <article className="border-t border-[var(--color-border)] pt-5">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 theme-accent shrink-0" />
+                    <h2 className="text-base font-semibold theme-text">
+                      {group.category}
+                    </h2>
                   </div>
-                  <h3 className="text-lg font-semibold theme-text">
-                    {group.category}
-                  </h3>
+                  <span className="font-mono-meta text-xs theme-text-subtle">
+                    {num}
+                  </span>
                 </div>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-1.5">
                   {group.items.map((skill) => (
                     <li key={skill}>
-                      <span className="skill-tag">{skill}</span>
+                      <span className="skill-tag inline-block">{skill}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             </ScrollAnimation>
           );
         })}

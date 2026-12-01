@@ -1,6 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import Background3D from "./components/Background3D";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Loading from "./components/Loading";
@@ -29,39 +28,39 @@ const pageMeta = {
     description: SITE_DESCRIPTION,
   },
   "/about": {
-    title: `About - ${SITE_NAME} | Backend Developer`,
+    title: `About - ${SITE_NAME} | Software Engineer`,
     description:
-      "Learn about Eliyas Siyum — BSc Software Engineering student at ASTU with Django, REST API, and internship experience.",
+      "Learn about Eliyas Siyum Biratu — BSc Software Engineering (Distinction, 2026) from ASTU, Super Administrator at Ola Trading PLC, with OSE and INSA internships.",
   },
   "/projects": {
-    title: `Projects - ${SITE_NAME} | Django & Full Stack Portfolio`,
+    title: `Projects - ${SITE_NAME} | Systems, APIs & AI Portfolio`,
     description:
-      "Explore projects by Eliyas Siyum including Django Gemini Chatbot, Course Marketplace, Skill-Swap, and ML recommendation systems.",
+      "Explore projects by Eliyas Siyum including ERP Fleet & Maintenance System, E-School Management System, Contextual AI Assistant (RAG), Skill Swap, and Linux/Wireshark labs.",
   },
   "/skills": {
-    title: `Skills - ${SITE_NAME} | Django, Python, REST API`,
+    title: `Skills - ${SITE_NAME} | Spring Boot, Django, FastAPI, React & Linux`,
     description:
-      "Technical skills — Django, Django REST Framework, Python, PostgreSQL, AWS, Nginx, Gunicorn, React, and CI/CD.",
+      "Technical skills — Java Spring Boot, Django, FastAPI, Laravel, React, Next.js, PostgreSQL, MySQL, Linux, Wireshark, AWS, and RAG/LLM integration.",
   },
   "/experience": {
-    title: `Experience - ${SITE_NAME} | Internships & Projects`,
+    title: `Experience - ${SITE_NAME} | Ola Trading PLC, OSE & INSA`,
     description:
-      "Professional experience including ICT internships at INSA Ethiopia and Oromia Seed Enterprise, plus backend development projects.",
+      "Professional experience as Software & IT Professional (Super Administrator) at Ola Trading PLC, plus internships at Oromia Seed Enterprise and INSA Ethiopia.",
   },
   "/education": {
-    title: `Education - ${SITE_NAME} | BSc Software Engineering`,
+    title: `Education - ${SITE_NAME} | BSc Software Engineering (Distinction)`,
     description:
-      "Educational background — BSc Software Engineering at Adama Science and Technology University, CGPA 3.34.",
+      "Educational background — BSc Software Engineering (Distinction, 2026) at Adama Science and Technology University, CGPA 3.33, Major GPA 3.47, Exit Exam 71.25%.",
   },
   "/certificates": {
-    title: `Certificate - ${SITE_NAME} | BSc Software Engineering`,
+    title: `Certificate - ${SITE_NAME} | BSc Software Engineering (Distinction)`,
     description:
-      "University certificate — BSc Software Engineering at Adama Science and Technology University (ASTU), Ethiopia.",
+      "Academic credential — BSc Software Engineering (Distinction, 2026) from Adama Science and Technology University (ASTU), Ethiopia.",
   },
   "/contact": {
     title: `Contact - ${SITE_NAME} | Get in Touch`,
     description:
-      "Get in touch with Eliyas Siyum for collaborations and opportunities. Based in Adama, Ethiopia.",
+      "Get in touch with Eliyas Siyum Biratu for software engineering roles and collaborations. Based in Addis Ababa, Ethiopia.",
   },
 };
 
@@ -102,8 +101,27 @@ function ActiveSectionSync() {
   const { setActivePath } = useNavigation();
 
   useEffect(() => {
+    if (location.pathname === "/" && location.hash) {
+      const targetId = location.hash.replace("#", "");
+      const timer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 80);
+      setActivePath(`/${location.hash}`);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (location.pathname === "/") {
+      setActivePath("/");
+      return undefined;
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
     setActivePath(location.pathname);
-  }, [location.pathname, setActivePath]);
+    return undefined;
+  }, [location.pathname, location.hash, setActivePath]);
 
   return null;
 }
@@ -116,7 +134,6 @@ function App() {
         <SEOUpdater />
         <ActiveSectionSync />
         <div className="app-shell theme-text">
-          <Background3D />
           <Navbar />
           <main className="app-main">
             <Suspense fallback={<Loading />}>

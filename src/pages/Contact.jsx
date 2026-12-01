@@ -1,8 +1,6 @@
-import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin, MessageCircle, Clock, Send, MessageSquare } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, MessageCircle, Clock, Send, Code2 } from 'lucide-react'
 import { useState } from 'react'
-import { CONTACT_INFO } from '@/config/contact'
-import { OFFICE_HOURS } from '@/config/contact'
+import { CONTACT_INFO, OFFICE_HOURS } from '@/config/contact'
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
@@ -20,195 +18,177 @@ const Contact = () => {
   }
 
   const contactInfo = [
-    { icon: <Mail className="w-5 h-5" />, label: 'Email', value: CONTACT_INFO.email, link: `mailto:${CONTACT_INFO.email}` },
-    { icon: <Phone className="w-5 h-5" />, label: 'Phone', value: CONTACT_INFO.phone, link: `tel:${CONTACT_INFO.phone}` },
-    { icon: <MapPin className="w-5 h-5" />, label: 'Location', value: CONTACT_INFO.location },
-    { icon: <Clock className="w-5 h-5" />, label: 'Time Zone', value: CONTACT_INFO.timezone },
+    { icon: Mail, label: 'Email', value: CONTACT_INFO.email, link: `mailto:${CONTACT_INFO.email}` },
+    { icon: Phone, label: 'Phone', value: CONTACT_INFO.phone, link: `tel:${CONTACT_INFO.phone}` },
+    { icon: MapPin, label: 'Location', value: CONTACT_INFO.location },
+    { icon: Clock, label: 'Time Zone', value: CONTACT_INFO.timezone },
   ]
 
   const socialLinks = [
-    { icon: <Github className="w-5 h-5" />, label: 'GitHub', link: CONTACT_INFO.github },
-    { icon: <Linkedin className="w-5 h-5" />, label: 'LinkedIn', link: CONTACT_INFO.linkedin },
-    { icon: <MessageCircle className="w-5 h-5" />, label: 'WhatsApp', link: `https://wa.me/${CONTACT_INFO.whatsapp.replace(/\D/g, '')}` },
+    { icon: Github, label: 'GitHub', link: CONTACT_INFO.github },
+    { icon: Code2, label: 'LeetCode', link: CONTACT_INFO.leetcode },
+    { icon: Linkedin, label: 'LinkedIn', link: CONTACT_INFO.linkedin },
+    { icon: MessageCircle, label: 'WhatsApp', link: `https://wa.me/${CONTACT_INFO.whatsapp.replace(/\D/g, '')}` },
   ]
 
   return (
-    <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-6xl mx-auto pb-16 sm:pb-20">
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-        <motion.div
-          className="flex items-center gap-3 mb-4 sm:mb-6"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <MessageSquare className="w-7 h-7 sm:w-8 sm:h-8" />
-          <h2 className="text-3xl sm:text-4xl font-bold gradient-text">Get in Touch</h2>
-        </motion.div>
-
-        <p className="theme-text-muted mb-8 sm:mb-12 max-w-2xl">
-          Open to internships, collaborations, and backend development opportunities.
+    <div className="min-h-screen pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto pb-24">
+      <div className="mb-10">
+        <p className="section-label">Contact</p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold theme-text mb-3">
+          Get in Touch
+        </h1>
+        <p className="theme-text-muted max-w-2xl leading-relaxed">
+          Open to software engineering roles, freelance work, and collaborations.
           Send a message and I will respond as soon as possible.
         </p>
+      </div>
 
-        <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12">
-          <div className="space-y-6 sm:space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="theme-card p-5 sm:p-6 rounded-xl"
-            >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">Contact Information</h3>
-              <div className="space-y-3 sm:space-y-4">
-                {contactInfo.map((info, index) => (
-                  <motion.div
-                    key={info.label}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                    className="group"
-                  >
-                    {info.link ? (
-                      <a href={info.link} className="flex items-center space-x-3 p-2 sm:p-3 rounded-lg hover:bg-[var(--color-accent-soft)] transition-colors">
-                        <div className="theme-text-muted group-hover:theme-text transition-colors">{info.icon}</div>
-                        <div>
-                          <p className="text-xs sm:text-sm theme-text-subtle">{info.label}</p>
-                          <p className="text-sm sm:text-base theme-text">{info.value}</p>
-                        </div>
-                      </a>
-                    ) : (
-                      <div className="flex items-center space-x-3 p-2 sm:p-3">
-                        <div className="text-gray-400">{info.icon}</div>
-                        <div>
-                          <p className="text-xs sm:text-sm theme-text-subtle">{info.label}</p>
-                          <p className="text-sm sm:text-base theme-text">{info.value}</p>
-                        </div>
-                      </div>
-                    )}
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
+      <div className="grid lg:grid-cols-[1fr,1.4fr] gap-12 pt-8 border-t border-[var(--color-border)]">
+        {/* Hairline-divided directory instead of nested boxes */}
+        <div className="space-y-10">
+          <div>
+            <h2 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-3">
+              Direct Channels
+            </h2>
+            <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {contactInfo.map((info) => {
+                const Icon = info.icon
+                return (
+                  <div key={info.label} className="py-3.5 flex items-center gap-3.5">
+                    <Icon className="w-4 h-4 theme-accent shrink-0" />
+                    <div className="min-w-0">
+                      <p className="font-mono-meta text-[11px] uppercase tracking-wider theme-text-subtle">
+                        {info.label}
+                      </p>
+                      {info.link ? (
+                        <a href={info.link} className="text-sm sm:text-base theme-text hover:theme-accent transition-colors break-all">
+                          {info.value}
+                        </a>
+                      ) : (
+                        <p className="text-sm sm:text-base theme-text">{info.value}</p>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="theme-card p-5 sm:p-6 rounded-xl"
-            >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">Connect with Me</h3>
-              <div className="flex flex-wrap gap-3 sm:gap-4">
-                {socialLinks.map((social, index) => (
-                  <motion.a
+          <div>
+            <h2 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-3">
+              Profiles
+            </h2>
+            <div className="flex flex-wrap gap-2.5">
+              {socialLinks.map((social) => {
+                const Icon = social.icon
+                return (
+                  <a
                     key={social.label}
                     href={social.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
-                    className="flex items-center gap-2 px-3 sm:px-4 py-2 theme-card rounded-lg hover:bg-[var(--color-card-hover)] transition-colors group flex-1 sm:flex-none justify-center sm:justify-start"
+                    className="btn-secondary text-sm py-2 px-3.5"
                   >
-                    <span className="theme-text-muted group-hover:theme-text transition-colors">{social.icon}</span>
-                    <span className="theme-text-muted group-hover:theme-text transition-colors text-sm">{social.label}</span>
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="theme-card p-5 sm:p-6 rounded-xl"
-            >
-              <h3 className="text-lg sm:text-xl font-semibold mb-4">Office Hours</h3>
-              <div className="space-y-2 theme-text-muted text-sm sm:text-base">
-                <p>{OFFICE_HOURS.weekday}</p>
-                <p>{OFFICE_HOURS.saturday}</p>
-                <p>{OFFICE_HOURS.sunday}</p>
-              </div>
-            </motion.div>
+                    <Icon className="w-4 h-4 theme-accent" />
+                    <span>{social.label}</span>
+                  </a>
+                )
+              })}
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="theme-card p-6 sm:p-8 rounded-xl"
-          >
-            <h3 className="text-lg sm:text-xl font-semibold mb-6">Send a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-              <div className="grid md:grid-cols-2 gap-5 sm:gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    required
-                    className="w-full px-4 py-2.5 rounded-lg theme-card border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent-soft)] outline-none transition-colors text-sm sm:text-base theme-text"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    required
-                    className="w-full px-4 py-2.5 rounded-lg theme-card border border-[var(--color-border)] focus:border-[var(--color-accent)] focus:ring-1 focus:ring-[var(--color-accent-soft)] outline-none transition-colors text-sm sm:text-base theme-text"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  />
-                </div>
-              </div>
+          <div className="pt-4 border-t border-[var(--color-border)]">
+            <h2 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-2.5">
+              Availability
+            </h2>
+            <div className="space-y-1.5 theme-text-muted text-sm">
+              <p>{OFFICE_HOURS.weekday}</p>
+              <p>{OFFICE_HOURS.saturday}</p>
+              <p>{OFFICE_HOURS.sunday}</p>
+            </div>
+          </div>
+        </div>
 
+        {/* Clean flat form */}
+        <div className="border border-[var(--color-border)] rounded-md p-6 sm:p-8 bg-[var(--color-surface)]">
+          <h2 className="font-editorial text-2xl font-semibold theme-text mb-6">
+            Send a Message
+          </h2>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid md:grid-cols-2 gap-5">
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium mb-2">Subject</label>
+                <label htmlFor="name" className="block text-xs font-mono-meta uppercase tracking-wider theme-text-subtle mb-2">
+                  Name
+                </label>
                 <input
                   type="text"
-                  id="subject"
+                  id="name"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors text-sm sm:text-base"
-                  value={formData.subject}
-                  onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors text-sm theme-text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 />
               </div>
-
               <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
-                <textarea
-                  id="message"
-                  rows={6}
+                <label htmlFor="email" className="block text-xs font-mono-meta uppercase tracking-wider theme-text-subtle mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
                   required
-                  className="w-full px-4 py-2.5 rounded-lg bg-white/5 border border-white/10 focus:border-white/20 focus:ring-1 focus:ring-white/20 outline-none transition-colors resize-none text-sm sm:text-base"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors text-sm theme-text"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 />
               </div>
+            </div>
 
-              <button
-                type="submit"
-                className="btn-primary w-full justify-center text-sm sm:text-base"
-              >
-                <Send className="w-4 h-4" />
-                Send Message
-              </button>
+            <div>
+              <label htmlFor="subject" className="block text-xs font-mono-meta uppercase tracking-wider theme-text-subtle mb-2">
+                Subject
+              </label>
+              <input
+                type="text"
+                id="subject"
+                required
+                className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors text-sm theme-text"
+                value={formData.subject}
+                onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+              />
+            </div>
 
-              {submitStatus === 'success' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-yellow-400 text-center text-sm sm:text-base"
-                >
-                  Your email client is opening — send the message to reach me directly.
-                </motion.p>
-              )}
-            </form>
-          </motion.div>
+            <div>
+              <label htmlFor="message" className="block text-xs font-mono-meta uppercase tracking-wider theme-text-subtle mb-2">
+                Message
+              </label>
+              <textarea
+                id="message"
+                rows={6}
+                required
+                className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors resize-none text-sm theme-text"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              />
+            </div>
+
+            <button
+              type="submit"
+              className="btn-accent w-full justify-center text-sm"
+            >
+              <Send className="w-4 h-4" />
+              Send Message
+            </button>
+
+            {submitStatus === 'success' && (
+              <p className="theme-accent text-center text-sm">
+                Your email client is opening — send the message to reach me directly.
+              </p>
+            )}
+          </form>
         </div>
-      </motion.div>
+      </div>
     </div>
   )
 }

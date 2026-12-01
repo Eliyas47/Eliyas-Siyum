@@ -1,104 +1,87 @@
-import { motion } from "framer-motion";
-import {
-  Briefcase,
-  MapPin,
-  Building2,
-  ArrowRight,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { ScrollAnimation } from "@/components/ScrollAnimation";
-
-const experiences = [
-  {
-    title: "ICT Intern",
-    company: "Information Network Security Agency (INSA)",
-    location: "Addis Ababa, Ethiopia",
-    period: "2024",
-    type: "Internship",
-    description: [
-      "Performed network installation, configuration, and maintenance tasks for internal systems",
-      "Collaborated with the IT security team on monitoring and securing network infrastructure",
-      "Gained hands-on experience with enterprise networking tools and security protocols",
-    ],
-  },
-  {
-    title: "ICT Intern",
-    company: "Oromia Seed Enterprise",
-    location: "Ethiopia",
-    period: "2023",
-    type: "Internship",
-    description: [
-      "Assisted in the design and deployment of internal network systems for the enterprise",
-      "Installed and configured network hardware including switches and access points",
-      "Documented network topology and provided support for day-to-day IT operations",
-    ],
-  },
-  {
-    title: "Backend Developer (Projects & Open Source)",
-    company: "Self-Employed",
-    location: "Remote",
-    period: "2022 – Present",
-    type: "Project Experience",
-    description: [
-      "Built Skill-Swap, an online microlearning platform using Django REST Framework with JWT authentication",
-      "Developed a Django-powered Chatbot with persistent memory and Gemini API integration",
-      "Implemented a Movie Recommendation System using machine learning and Django REST APIs",
-      "Deployed applications on AWS, Heroku, and Render with Nginx and Gunicorn for production environments",
-    ],
-  },
-];
+import { EXPERIENCES } from "@/data/experience";
 
 const Experience = () => {
   return (
-    <div className="min-h-screen pt-16 sm:pt-20 px-4 max-w-5xl mx-auto pb-16 sm:pb-20">
+    <div className="min-h-screen pt-24 sm:pt-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pb-24">
       <ScrollAnimation>
-        <h2 className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12 gradient-text flex items-center gap-3">
-          <Briefcase className="w-7 h-7 sm:w-8 sm:h-8" />
+        <p className="section-label">Experience</p>
+        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold theme-text mb-3">
           Professional Experience
-        </h2>
+        </h1>
+        <p className="theme-text-muted max-w-2xl leading-relaxed mb-10">
+          Production systems administration, full-stack ERP development, and
+          enterprise network security across commercial and national institutions.
+        </p>
       </ScrollAnimation>
 
-      <div className="space-y-8 sm:space-y-12">
-        {experiences.map((exp) => (
+      <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+        {EXPERIENCES.map((exp) => (
           <ScrollAnimation key={`${exp.title}-${exp.company}`}>
-            <div className="group relative theme-card rounded-xl sm:rounded-2xl overflow-hidden transition-all">
-              <div className="p-6 sm:p-8">
-                <div className="flex items-start gap-4 mb-4 sm:mb-6">
-                  <div className="p-2 sm:p-3 rounded-lg sm:rounded-xl flex-shrink-0 mt-1" style={{ background: 'var(--color-accent-soft)' }}>
-                    <Building2 className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
+            <article className="py-8 sm:py-10 grid md:grid-cols-[270px,1fr] gap-6 md:gap-10 items-start">
+              <div>
+                <div className="flex items-start gap-3 mb-2">
+                  {exp.logo && (
+                    <div className="w-11 h-11 rounded bg-white border border-[var(--color-border)] p-1.5 flex-shrink-0 flex items-center justify-center">
+                      <img
+                        src={exp.logo}
+                        alt={`${exp.company} logo`}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  )}
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold mb-1">
-                      {exp.title}
-                    </h3>
-                    <p className="theme-text-muted text-base sm:text-lg">
+                    <h2 className="font-semibold text-base theme-text">
                       {exp.company}
+                    </h2>
+                    <p className="font-mono-meta text-xs theme-text-subtle mt-1">
+                      {exp.period} · {exp.type}
                     </p>
                   </div>
                 </div>
+                <p className="font-mono-meta text-xs theme-text-muted mt-2">
+                  {exp.location}
+                </p>
+              </div>
 
-                <div className="flex flex-wrap items-center gap-2 theme-text-muted mb-4 sm:mb-6 text-sm sm:text-base">
-                  <MapPin className="w-4 h-4" />
-                  <span>{exp.location}</span>
-                  <span>•</span>
-                  <span>{exp.period}</span>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-medium skill-tag">
-                    {exp.type}
-                  </span>
-                </div>
+              <div>
+                <h3 className="font-editorial text-2xl font-semibold theme-text mb-4">
+                  {exp.title}
+                </h3>
 
-                <ul className="space-y-3 sm:space-y-4">
+                <ul className="space-y-2.5">
                   {exp.description.map((item, i) => (
                     <li
                       key={i}
-                      className="flex items-start gap-3 theme-text-muted text-sm sm:text-base"
+                      className="flex items-start gap-3 theme-text-muted text-sm sm:text-[15px]"
                     >
-                      <ArrowRight className="w-5 h-5 mt-0.5 theme-text-subtle flex-shrink-0" />
+                      <span className="theme-accent mt-1.5 text-[10px] shrink-0">
+                        ■
+                      </span>
                       <span className="leading-relaxed">{item}</span>
                     </li>
                   ))}
                 </ul>
+
+                {exp.links?.length > 0 && (
+                  <div className="flex flex-wrap gap-5 mt-5 pt-4 border-t border-[var(--color-border)]">
+                    {exp.links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-mono-meta editorial-link"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{link.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
+            </article>
           </ScrollAnimation>
         ))}
       </div>
