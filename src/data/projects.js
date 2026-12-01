@@ -63,7 +63,7 @@ export const PROJECTS = [
     description:
       "Microlearning platform featuring a token-based skill exchange economy and an AI layer that suggests learner matches for peer-to-peer knowledge sharing.",
     image: skillSwapImg,
-    github: "https://github.com/Eliyas47/Skill-swap-monorepo-project",
+    github: "https://github.com/Broock00/Skill-Swap",
     tags: ["Django", "DRF", "PostgreSQL", "React", "LLM API"],
     featured: true,
   },
