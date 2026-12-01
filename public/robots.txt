@@ -31,7 +31,7 @@ Disallow: /node_modules/
 # Explicitly allow important public files
 Allow: /sitemap.xml
 Allow: /manifest.json
-Allow: /og-image.png
+Allow: /og-banner-2026.png
 Allow: /favicon.ico
 Allow: /*.pdf$
 

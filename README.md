@@ -16,7 +16,7 @@
 
 <br/>
 
-<img src="https://eliyas-siyum.vercel.app/og-image.png" alt="Eliyas Siyum Portfolio Preview" width="80%" style="border-radius: 12px;" />
+<img src="https://eliyas-siyum.vercel.app/og-banner-2026.png" alt="Eliyas Siyum Portfolio Preview" width="80%" style="border-radius: 12px;" />
 
 </div>
 
@@ -99,7 +99,7 @@ A modern, responsive personal portfolio showcasing my software engineering skill
 ```text
 ├── public/
 │   ├── favicon.ico
-│   ├── og-image.png
+│   ├── og-banner-2026.png
 │   ├── manifest.json
 │   ├── robots.txt
 │   └── sitemap.xml
