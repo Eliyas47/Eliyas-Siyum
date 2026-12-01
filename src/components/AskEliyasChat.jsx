@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import ProfileAvatar from "./ProfileAvatar";
 import ChatMessageText from "./ChatMessageText";
+import AiIntegrationWatermark from "./AiIntegrationSymbol";
 
 const SUGGESTED_QUESTIONS = [
   "What projects has Eliyas built?",
@@ -33,6 +34,7 @@ const AskEliyasChat = () => {
 
   const launcherRef = useRef(null);
   const inputRef = useRef(null);
+  const messagesScrollRef = useRef(null);
   const messagesEndRef = useRef(null);
   const abortControllerRef = useRef(null);
 
@@ -160,6 +162,9 @@ const AskEliyasChat = () => {
     setErrorState(null);
     setIsLoading(false);
     setInput("");
+    if (messagesScrollRef.current) {
+      messagesScrollRef.current.scrollTop = 0;
+    }
     inputRef.current?.focus();
   };
 
@@ -247,12 +252,21 @@ const AskEliyasChat = () => {
             </div>
           </header>
 
-          {/* Messages Viewport */}
-          <div
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-4"
-            aria-live="polite"
-            aria-relevant="additions"
-          >
+          {/* Messages Viewport with subtle AI integration background symbol */}
+          <div className="relative flex-1 min-h-0 flex flex-col">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+            >
+              <AiIntegrationWatermark className="w-56 h-56 theme-primary opacity-[0.06]" />
+            </div>
+
+            <div
+              ref={messagesScrollRef}
+              className="relative z-10 flex-1 overflow-y-auto px-4 py-4 space-y-4"
+              aria-live="polite"
+              aria-relevant="additions"
+            >
             {/* First-open greeting & suggested prompts */}
             {messages.length === 0 && (
               <div className="space-y-4">
@@ -400,6 +414,7 @@ const AskEliyasChat = () => {
             )}
 
             <div ref={messagesEndRef} />
+            </div>
           </div>
 
           {/* Input Form & Disclaimer */}

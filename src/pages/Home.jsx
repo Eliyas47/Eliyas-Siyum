@@ -1,6 +1,8 @@
 import SkillMarquee from "@/components/SkillMarquee";
 import AnimatedHeroSubtitle from "@/components/AnimatedHeroSubtitle";
 import UniversityImage from "@/components/UniversityImage";
+import AiIntegrationWatermark from "@/components/AiIntegrationSymbol";
+import HeroParticleNetwork from "@/components/HeroParticleNetwork";
 import { motion } from "framer-motion";
 import {
   Github,
@@ -18,7 +20,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
 import cvPdf from "@/assets/files/cv_pdf/Eliyas_Siyum_Resume.pdf";
 import profilePortrait from "@/assets/profile/Eliyas Siyum profile.png";
@@ -73,6 +75,7 @@ const ACHIEVEMENTS = [
 
 const Home = () => {
   const [copied, setCopied] = useState(false);
+  const heroRef = useRef(null);
   const { setActivePath } = useNavigation();
   const email = CONTACT_INFO.email;
   const whatsappLink = `https://wa.me/${CONTACT_INFO.whatsapp.replace(/\D/g, "")}`;
@@ -147,9 +150,21 @@ const Home = () => {
       {/* ─── Hero Section ─── */}
       <section
         id="home"
-        className="scroll-mt-16 pt-24 sm:pt-36 pb-16 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        ref={heroRef}
+        className="relative overflow-hidden scroll-mt-16 pt-24 sm:pt-36 pb-16 sm:pb-28"
       >
+        <HeroParticleNetwork containerRef={heroRef} />
+
+        {/* Subtle editorial AI integration symbol watermark in hero background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -right-12 top-16 sm:right-6 sm:top-20 z-0 opacity-[0.045]"
+        >
+          <AiIntegrationWatermark className="w-64 h-64 sm:w-80 sm:h-80 theme-primary" />
+        </div>
+
         <motion.div
+          className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}

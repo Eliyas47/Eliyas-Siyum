@@ -8,6 +8,7 @@ dist/
 .env
 .env.*
 !.env.example
+.env.local
 
 # Logs & cache
 *.log
