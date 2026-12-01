@@ -350,7 +350,7 @@ const Home = () => {
           />
 
           <div className="grid lg:grid-cols-[1.5fr,0.9fr] gap-12 lg:gap-16 items-start">
-            <div className="border-l-2 border-[var(--color-accent)] pl-4 sm:pl-6 space-y-5 theme-text-muted text-base leading-relaxed">
+            <div className="min-w-0 border-l-2 border-[var(--color-accent)] pl-4 sm:pl-6 space-y-5 theme-text-muted text-base leading-relaxed">
               <p>
                 I am a Software Engineer (BSc Software Engineering, Distinction, 2026)
                 focused on building backend systems and REST APIs with Java Spring Boot,
@@ -375,7 +375,7 @@ const Home = () => {
                 <h3 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-3">
                   Languages
                 </h3>
-                <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+                <div className="min-w-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
                   {SPOKEN_LANGUAGES.map((lang) => (
                     <div
                       key={lang.name}
@@ -631,7 +631,7 @@ const Home = () => {
             <h3 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-6">
               Systems, Networking &amp; Research Projects
             </h3>
-            <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            <div className="min-w-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
               {additionalProjects.map((project, idx) => (
                 <div
                   key={project.title}
@@ -679,7 +679,7 @@ const Home = () => {
         />
 
         <div className="grid lg:grid-cols-[1.2fr,1fr] gap-10 lg:gap-14 items-start">
-          <div>
+          <div className="min-w-0">
             <div className="border border-[var(--color-border)] rounded-md overflow-hidden mb-6">
               <UniversityImage
                 src={astuCampusImg}
@@ -706,7 +706,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="space-y-8 pt-2">
+          <div className="min-w-0 space-y-8 pt-2">
             <div className="border-t-2 border-[var(--color-primary)] pt-5">
               <p className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-1.5">
                 Secondary Education
@@ -800,7 +800,7 @@ const Home = () => {
       {/* ─── 07 / Contact Section ─── */}
       <LinedSection id="contact" seed={7}>
         <div className="grid lg:grid-cols-[1.2fr,1fr] gap-12 lg:gap-16 items-start">
-          <div>
+          <div className="min-w-0">
             <p className="section-label">07 · Contact</p>
             <h2 className="font-editorial text-3xl sm:text-5xl font-semibold theme-text mb-4">
               Let&apos;s build reliable software together.
@@ -828,7 +828,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+          <div className="min-w-0 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
             <div className="py-3.5 flex items-center gap-3">
               <Phone className="w-4 h-4 theme-accent shrink-0" />
               <div>

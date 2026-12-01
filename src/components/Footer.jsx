@@ -55,7 +55,7 @@ const Footer = () => {
 
           <div className="space-y-4 sm:col-span-2 lg:col-span-1">
             <h3 className="text-sm font-semibold theme-text text-center sm:text-left">Quick Links</h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2 max-w-md mx-auto sm:mx-0 sm:max-w-none">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-x-4 gap-y-2 max-w-md mx-auto sm:mx-0 sm:max-w-none">
               {pageLinks.map((link) => (
                 <Link
                   key={link.path}

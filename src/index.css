@@ -326,10 +326,17 @@ body {
 
 /* University campus banner — clean solid frame, zero overlay wash */
 .university-image-banner {
-  aspect-ratio: 21 / 9;
-  min-height: 200px;
+  aspect-ratio: 16 / 9;
+  min-height: 150px;
   max-height: 340px;
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .university-image-banner {
+    aspect-ratio: 21 / 9;
+    min-height: 200px;
+  }
 }
 
 .university-image-bg {
