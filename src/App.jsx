@@ -21,6 +21,7 @@ const Projects = lazy(() => import("./pages/Projects"));
 const Certificates = lazy(() => import("./pages/Certificates"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const AskEliyasChat = lazy(() => import("./components/AskEliyasChat"));
 
 const pageMeta = {
   "/": {
@@ -151,6 +152,9 @@ function App() {
             </Suspense>
           </main>
           <Footer />
+          <Suspense fallback={null}>
+            <AskEliyasChat />
+          </Suspense>
         </div>
       </NavigationProvider>
       </ThemeProvider>
