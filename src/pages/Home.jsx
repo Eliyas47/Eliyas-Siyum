@@ -3,6 +3,7 @@ import AnimatedHeroSubtitle from "@/components/AnimatedHeroSubtitle";
 import UniversityImage from "@/components/UniversityImage";
 import AiIntegrationWatermark from "@/components/AiIntegrationSymbol";
 import HeroParticleNetwork from "@/components/HeroParticleNetwork";
+import SectionLinedAnimation from "@/components/SectionLinedAnimation";
 import { motion } from "framer-motion";
 import {
   Github,
@@ -72,6 +73,52 @@ const ACHIEVEMENTS = [
       "Scored 475/700 on the Grade 12 university entrance exam, 3.75 on Grade 10 matric, and 83/100 on Grade 8 certificate.",
   },
 ];
+
+const LinedSection = ({ id, elevated = false, seed = 1, children }) => {
+  const sectionRef = useRef(null);
+  return (
+    <section
+      id={id}
+      ref={sectionRef}
+      className={`relative overflow-hidden scroll-mt-20 py-16 sm:py-28 ${
+        elevated
+          ? "bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
+          : ""
+      }`}
+    >
+      <SectionLinedAnimation containerRef={sectionRef} seed={seed} />
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        {children}
+      </div>
+    </section>
+  );
+};
+
+const SectionHeader = ({ label, title, to, linkLabel, className = "mb-10 sm:mb-12" }) => (
+  <div
+    className={`relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] ${className}`}
+  >
+    <span
+      aria-hidden="true"
+      className="absolute left-0 -bottom-[1px] h-[2px] w-20 bg-[var(--color-accent)]"
+    />
+    <div>
+      <p className="section-label">{label}</p>
+      <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
+        {title}
+      </h2>
+    </div>
+    {to && (
+      <Link
+        to={to}
+        className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
+      >
+        {linkLabel}
+        <ArrowRight className="w-4 h-4" />
+      </Link>
+    )}
+  </div>
+);
 
 const Home = () => {
   const [copied, setCopied] = useState(false);
@@ -288,34 +335,22 @@ const Home = () => {
       </div>
 
       {/* ─── 01 / About Section ─── */}
-      <section
-        id="about"
-        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-      >
+      <LinedSection id="about" seed={1}>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.45 }}
         >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
-            <div>
-              <p className="section-label">01 · About Me</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-                Engineering background &amp; philosophy
-              </h2>
-            </div>
-            <Link
-              to="/about"
-              className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
-            >
-              Full profile
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <SectionHeader
+            label="01 · About Me"
+            title="Engineering background & philosophy"
+            to="/about"
+            linkLabel="Full profile"
+          />
 
           <div className="grid lg:grid-cols-[1.5fr,0.9fr] gap-12 lg:gap-16 items-start">
-            <div className="space-y-5 theme-text-muted text-base leading-relaxed">
+            <div className="border-l-2 border-[var(--color-accent)] pl-4 sm:pl-6 space-y-5 theme-text-muted text-base leading-relaxed">
               <p>
                 I am a Software Engineer (BSc Software Engineering, Distinction, 2026)
                 focused on building backend systems and REST APIs with Java Spring Boot,
@@ -367,87 +402,72 @@ const Home = () => {
             </div>
           </div>
         </motion.div>
-      </section>
+      </LinedSection>
 
       {/* ─── 02 / Skills Section ─── */}
-      <section
-        id="skills"
-        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
-      >
-        <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-8 sm:mb-10">
-            <div>
-              <p className="section-label">02 · Core Skills</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-                Technical capabilities across {SKILL_CATEGORIES.length} domains
-              </h2>
-            </div>
-            <Link
-              to="/skills"
-              className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
-            >
-              Dedicated skills view
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      <LinedSection id="skills" elevated seed={2}>
+        <SectionHeader
+          label="02 · Core Skills"
+          title={`Technical capabilities across ${SKILL_CATEGORIES.length} domains`}
+          to="/skills"
+          linkLabel="Dedicated skills view"
+          className="mb-8 sm:mb-10"
+        />
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 sm:gap-y-10">
-            {SKILL_CATEGORIES.map((group, index) => {
-              const Icon = group.icon;
-              const num = String(index + 1).padStart(2, "0");
-              return (
-                <div
-                  key={group.category}
-                  className="border-t border-[var(--color-border-strong)] pt-5"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 theme-accent shrink-0" />
-                      <h3 className="text-base font-semibold theme-text">
-                        {group.category}
-                      </h3>
-                    </div>
-                    <span className="font-mono-meta text-xs theme-text-subtle">
-                      {num}
-                    </span>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 sm:gap-y-10">
+          {SKILL_CATEGORIES.map((group, index) => {
+            const Icon = group.icon;
+            const num = String(index + 1).padStart(2, "0");
+            return (
+              <div
+                key={group.category}
+                className="border-t-2 border-[var(--color-border-strong)] hover:border-[var(--color-accent)] pt-5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 theme-accent shrink-0" />
+                    <h3 className="text-base font-semibold theme-text">
+                      {group.category}
+                    </h3>
                   </div>
-                  <p className="text-sm theme-text-muted leading-relaxed">
-                    {group.items.join(" · ")}
-                  </p>
+                  <span className="font-mono-meta text-xs theme-text-subtle">
+                    {num}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+                <p className="text-sm theme-text-muted leading-relaxed">
+                  {group.items.join(" · ")}
+                </p>
+              </div>
+            );
+          })}
         </div>
-      </section>
+      </LinedSection>
 
       {/* ─── 03 / Experience Section ─── */}
-      <section
-        id="experience"
-        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-2">
-          <div>
-            <p className="section-label">03 · Experience</p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-              Production systems &amp; internships
-            </h2>
-          </div>
-          <Link
-            to="/experience"
-            className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
-          >
-            Full experience details
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+      <LinedSection id="experience" seed={3}>
+        <SectionHeader
+          label="03 · Experience"
+          title="Production systems & internships"
+          to="/experience"
+          linkLabel="Full experience details"
+        />
 
-        <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-          {EXPERIENCES.map((exp) => (
+        <div className="relative border-l-2 border-[var(--color-border-strong)] pl-6 sm:pl-9 space-y-10">
+          {EXPERIENCES.map((exp, idx) => (
             <div
               key={`${exp.title}-${exp.company}`}
-              className="py-10 grid md:grid-cols-[270px,1fr] gap-6 md:gap-12 items-start"
+              className="relative pb-10 border-b border-[var(--color-border)] last:border-b-0 last:pb-0 grid md:grid-cols-[270px,1fr] gap-6 md:gap-12 items-start"
             >
+              {/* Timeline node on the vertical spine */}
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[31px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full ring-4 ring-[var(--color-bg)] ${
+                  idx === 0
+                    ? "bg-[var(--color-accent)]"
+                    : "bg-[var(--color-primary)]"
+                }`}
+              />
+
               <div className="flex items-start gap-3.5">
                 {exp.logo && (
                   <div className="w-11 h-11 rounded bg-white border border-[var(--color-border)] p-1.5 shrink-0 flex items-center justify-center">
@@ -508,189 +528,165 @@ const Home = () => {
             </div>
           ))}
         </div>
-      </section>
+      </LinedSection>
 
       {/* ─── 04 / Projects Section ─── */}
-      <section
-        id="projects"
-        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
-      >
-        <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
-            <div>
-              <p className="section-label">04 · Projects</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-                Selected systems &amp; applications
-              </h2>
-            </div>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
+      <LinedSection id="projects" elevated seed={4}>
+        <SectionHeader
+          label="04 · Projects"
+          title="Selected systems & applications"
+          to="/projects"
+          linkLabel={`View all ${PROJECTS.length} projects`}
+        />
+
+        <div className="grid md:grid-cols-2 gap-x-10 gap-y-12">
+          {showcaseProjects.map((project, idx) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
+              className="group flex flex-col"
             >
-              View all {PROJECTS.length} projects
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-x-10 gap-y-12">
-            {showcaseProjects.map((project, idx) => (
-              <motion.article
-                key={project.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4, delay: idx * 0.04 }}
-                className="group flex flex-col"
-              >
-                <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] mb-4">
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="w-full h-52 object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="w-full h-52 flex flex-col items-center justify-center gap-3 bg-[var(--color-surface)]">
-                      {project.placeholder?.logo ? (
-                        <div className="w-20 h-20 rounded-md bg-white border border-[var(--color-border)] p-2 flex items-center justify-center">
-                          <img
-                            src={project.placeholder.logo}
-                            alt={project.title}
-                            className="w-full h-full object-contain"
-                            loading="lazy"
-                          />
+              <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] mb-4">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-52 object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="w-full h-52 flex flex-col items-center justify-center gap-3 bg-[var(--color-surface)]">
+                    {project.placeholder?.logo ? (
+                      <div className="w-20 h-20 rounded-md bg-white border border-[var(--color-border)] p-2 flex items-center justify-center">
+                        <img
+                          src={project.placeholder.logo}
+                          alt={project.title}
+                          className="w-full h-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      project.placeholder?.icon && (
+                        <div className="w-12 h-12 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] flex items-center justify-center">
+                          <project.placeholder.icon className="w-6 h-6 theme-primary" />
                         </div>
-                      ) : (
-                        project.placeholder?.icon && (
-                          <div className="w-12 h-12 rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)] flex items-center justify-center">
-                            <project.placeholder.icon className="w-6 h-6 theme-primary" />
-                          </div>
-                        )
-                      )}
-                      <span className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle">
-                        {project.placeholder?.label}
-                      </span>
-                    </div>
-                  )}
-                </div>
+                      )
+                    )}
+                    <span className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle">
+                      {project.placeholder?.label}
+                    </span>
+                  </div>
+                )}
+              </div>
 
-                <div className="flex items-baseline gap-2.5 mb-1.5">
-                  <span className="font-mono-meta text-xs theme-accent shrink-0">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-semibold theme-text">
-                    {project.title}
-                  </h3>
-                </div>
+              <div className="flex items-baseline gap-2.5 mb-1.5">
+                <span className="font-mono-meta text-xs theme-accent shrink-0">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-lg sm:text-xl font-semibold theme-text">
+                  {project.title}
+                </h3>
+              </div>
 
-                <p className="theme-text-muted text-sm leading-relaxed mb-3 flex-grow">
-                  {project.description}
-                </p>
+              <p className="theme-text-muted text-sm leading-relaxed mb-3 flex-grow">
+                {project.description}
+              </p>
 
-                <p className="font-mono-meta text-xs theme-text-subtle mb-3">
-                  {project.tags.join(" · ")}
-                </p>
+              <p className="font-mono-meta text-xs theme-text-subtle mb-3">
+                {project.tags.join(" · ")}
+              </p>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2.5 border-t border-[var(--color-border)]">
+              <div className="flex flex-wrap items-center gap-4 pt-2.5 border-t border-[var(--color-border)]">
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium theme-text-muted hover:theme-accent transition-colors"
+                >
+                  <Github className="w-3.5 h-3.5" />
+                  <span>Source Code</span>
+                </a>
+                {project.liveLinks?.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium editorial-link"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>{link.label}</span>
+                  </a>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        {additionalProjects.length > 0 && (
+          <div className="mt-16 pt-10 border-t border-[var(--color-border-strong)]">
+            <h3 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-6">
+              Systems, Networking &amp; Research Projects
+            </h3>
+            <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {additionalProjects.map((project, idx) => (
+                <div
+                  key={project.title}
+                  className="py-5 grid md:grid-cols-[1.1fr,1.4fr,auto] gap-3 md:gap-8 items-center"
+                >
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono-meta text-xs theme-accent shrink-0">
+                      {String(showcaseProjects.length + idx + 1).padStart(2, "0")}
+                    </span>
+                    <h4 className="font-semibold text-base theme-text">
+                      {project.title}
+                    </h4>
+                  </div>
+                  <div>
+                    <p className="text-sm theme-text-muted leading-relaxed">
+                      {project.description}
+                    </p>
+                    <p className="font-mono-meta text-xs theme-text-subtle mt-1">
+                      {project.tags.join(" · ")}
+                    </p>
+                  </div>
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium theme-text-muted hover:theme-accent transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium editorial-link justify-self-start md:justify-self-end"
                   >
                     <Github className="w-3.5 h-3.5" />
-                    <span>Source Code</span>
+                    <span>Repo</span>
                   </a>
-                  {project.liveLinks?.map((link) => (
-                    <a
-                      key={link.url}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium editorial-link"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>{link.label}</span>
-                    </a>
-                  ))}
                 </div>
-              </motion.article>
-            ))}
-          </div>
-
-          {additionalProjects.length > 0 && (
-            <div className="mt-16 pt-10 border-t border-[var(--color-border-strong)]">
-              <h3 className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-6">
-                Systems, Networking &amp; Research Projects
-              </h3>
-              <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-                {additionalProjects.map((project, idx) => (
-                  <div
-                    key={project.title}
-                    className="py-5 grid md:grid-cols-[1.1fr,1.4fr,auto] gap-3 md:gap-8 items-center"
-                  >
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-mono-meta text-xs theme-accent">
-                        {String(showcaseProjects.length + idx + 1).padStart(2, "0")}
-                      </span>
-                      <h4 className="font-semibold text-base theme-text">
-                        {project.title}
-                      </h4>
-                    </div>
-                    <div>
-                      <p className="text-sm theme-text-muted leading-relaxed">
-                        {project.description}
-                      </p>
-                      <p className="font-mono-meta text-xs theme-text-subtle mt-1">
-                        {project.tags.join(" · ")}
-                      </p>
-                    </div>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium editorial-link justify-self-start md:justify-self-end"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Repo</span>
-                    </a>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
-          )}
-        </div>
-      </section>
+          </div>
+        )}
+      </LinedSection>
 
       {/* ─── 05 / Education Section ─── */}
-      <section
-        id="education"
-        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
-          <div>
-            <p className="section-label">05 · Education</p>
-            <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-              Academic formation
-            </h2>
-          </div>
-          <Link
-            to="/education"
-            className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
-          >
-            Full education page
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
+      <LinedSection id="education" seed={5}>
+        <SectionHeader
+          label="05 · Education"
+          title="Academic formation"
+          to="/education"
+          linkLabel="Full education page"
+        />
 
         <div className="grid lg:grid-cols-[1.2fr,1fr] gap-10 lg:gap-14 items-start">
-          <div className="border border-[var(--color-border)] rounded-md overflow-hidden bg-[var(--color-surface)]">
-            <UniversityImage
-              src={astuCampusImg}
-              alt="Adama Science and Technology University"
-            />
-            <div className="p-6 sm:p-8">
+          <div>
+            <div className="border border-[var(--color-border)] rounded-md overflow-hidden mb-6">
+              <UniversityImage
+                src={astuCampusImg}
+                alt="Adama Science and Technology University"
+              />
+            </div>
+            <div className="border-t-2 border-[var(--color-accent)] pt-5">
               <p className="font-mono-meta text-xs uppercase tracking-wider theme-accent mb-1.5">
                 Graduated 2026 · Distinction
               </p>
@@ -704,7 +700,7 @@ const Home = () => {
                 Graduated with Distinction in 2026 with a focus on backend systems,
                 databases, networking, and AI/ML.
               </p>
-              <p className="font-mono-meta text-xs theme-text">
+              <p className="font-mono-meta text-xs theme-text pt-3 border-t border-[var(--color-border)]">
                 CGPA 3.33 · Major GPA 3.47 · National Exit Exam 71.25%
               </p>
             </div>
@@ -740,93 +736,76 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </LinedSection>
 
       {/* ─── 06 / Achievements & Credentials Section ─── */}
-      <section
-        id="achievements"
-        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
-      >
-        <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-10 sm:mb-12">
-            <div>
-              <p className="section-label">06 · Achievements &amp; Credentials</p>
-              <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
-                Verified academic &amp; technical milestones
-              </h2>
+      <LinedSection id="achievements" elevated seed={6}>
+        <SectionHeader
+          label="06 · Achievements & Credentials"
+          title="Verified academic & technical milestones"
+          to="/certificates"
+          linkLabel="View certificate record"
+        />
+
+        <div className="grid lg:grid-cols-[260px,1fr] gap-10 lg:gap-14 items-start">
+          <div className="w-full max-w-[260px] mx-auto lg:mx-0">
+            <div className="overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface)]">
+              <img
+                src={graduationPortrait}
+                alt="Eliyas Siyum Biratu — ASTU Graduation 2026"
+                className="w-full aspect-[3/4] object-cover object-top"
+                loading="lazy"
+              />
             </div>
-            <Link
-              to="/certificates"
-              className="inline-flex items-center gap-1.5 text-sm font-medium editorial-link shrink-0"
-            >
-              View certificate record
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <p className="mt-2.5 font-mono-meta text-[11px] uppercase tracking-wider theme-text-subtle text-center lg:text-left">
+              ASTU · Class of 2026 · Distinction
+            </p>
           </div>
 
-          <div className="grid lg:grid-cols-[260px,1fr] gap-10 lg:gap-14 items-start">
-            <div className="w-full max-w-[260px] mx-auto lg:mx-0">
-              <div className="overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface)]">
-                <img
-                  src={graduationPortrait}
-                  alt="Eliyas Siyum Biratu — ASTU Graduation 2026"
-                  className="w-full aspect-[3/4] object-cover object-top"
-                  loading="lazy"
-                />
+          <div className="grid sm:grid-cols-2 gap-8">
+            {ACHIEVEMENTS.map((item) => (
+              <div
+                key={item.title}
+                className="border-t-2 border-[var(--color-primary)] hover:border-[var(--color-accent)] pt-5 flex flex-col transition-colors"
+              >
+                <span className="font-mono-meta text-[11px] uppercase tracking-wider theme-accent mb-2">
+                  {item.code}
+                </span>
+                <h3 className="font-editorial text-xl font-semibold theme-text mb-1">
+                  {item.title}
+                </h3>
+                <p className="font-mono-meta text-xs theme-primary font-medium mb-3">
+                  {item.metric}
+                </p>
+                <p className="text-sm theme-text-muted leading-relaxed flex-grow">
+                  {item.detail}
+                </p>
+                {item.href && (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-mono-meta editorial-link mt-4"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
-              <p className="mt-2.5 font-mono-meta text-[11px] uppercase tracking-wider theme-text-subtle">
-                ASTU · Class of 2026 · Distinction
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-8">
-              {ACHIEVEMENTS.map((item) => (
-                <div
-                  key={item.title}
-                  className="border-t-2 border-[var(--color-primary)] pt-5 flex flex-col"
-                >
-                  <span className="font-mono-meta text-[11px] uppercase tracking-wider theme-accent mb-2">
-                    {item.code}
-                  </span>
-                  <h3 className="font-editorial text-xl font-semibold theme-text mb-1">
-                    {item.title}
-                  </h3>
-                  <p className="font-mono-meta text-xs theme-primary font-medium mb-3">
-                    {item.metric}
-                  </p>
-                  <p className="text-sm theme-text-muted leading-relaxed flex-grow">
-                    {item.detail}
-                  </p>
-                  {item.href && (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono-meta editorial-link mt-4"
-                    >
-                      <span>{item.linkLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
-      </section>
+      </LinedSection>
 
       {/* ─── 07 / Contact Section ─── */}
-      <section
-        id="contact"
-        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
-      >
+      <LinedSection id="contact" seed={7}>
         <div className="grid lg:grid-cols-[1.2fr,1fr] gap-12 lg:gap-16 items-start">
           <div>
             <p className="section-label">07 · Contact</p>
             <h2 className="font-editorial text-3xl sm:text-5xl font-semibold theme-text mb-4">
               Let&apos;s build reliable software together.
             </h2>
-            <p className="theme-text-muted text-base leading-relaxed max-w-xl mb-8">
+            <p className="theme-text-muted text-base leading-relaxed max-w-xl mb-8 border-l-2 border-[var(--color-accent)] pl-4">
               Open to backend and full-stack software engineering roles, systems
               administration, and engineering collaborations in Addis Ababa or remotely.
               References available on request.
@@ -867,13 +846,13 @@ const Home = () => {
 
             <div className="py-3.5 flex items-center gap-3">
               <Mail className="w-4 h-4 theme-accent shrink-0" />
-              <div>
+              <div className="min-w-0">
                 <span className="block font-mono-meta text-[11px] uppercase tracking-wider theme-text-subtle">
                   Email
                 </span>
                 <a
                   href={`mailto:${email}`}
-                  className="text-sm theme-text hover:theme-accent transition-colors"
+                  className="text-sm theme-text hover:theme-accent transition-colors break-all"
                 >
                   {email}
                 </a>
@@ -928,7 +907,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-      </section>
+      </LinedSection>
     </div>
   );
 };

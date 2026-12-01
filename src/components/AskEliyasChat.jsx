@@ -14,11 +14,14 @@ import ChatMessageText from "./ChatMessageText";
 import AiIntegrationWatermark from "./AiIntegrationSymbol";
 
 const SUGGESTED_QUESTIONS = [
+  "Who is Eliyas?",
   "What projects has Eliyas built?",
   "What technologies does he use?",
   "Tell me about his education.",
   "Does he have backend development experience?",
+  "What is his experience with AI?",
   "What is his experience with Laravel?",
+  "Is he available for opportunities?",
   "How can I contact him?",
 ];
 
