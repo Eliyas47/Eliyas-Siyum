@@ -92,9 +92,9 @@ const Education = () => {
                     <p className="text-base font-medium theme-primary mb-2">
                       {edu.degree}
                     </p>
-                    <p className="inline-flex items-center gap-1.5 font-mono-meta text-xs theme-text mb-4">
-                      <Award className="w-3.5 h-3.5 theme-accent" />
-                      {edu.grade}
+                    <p className="inline-flex items-start gap-1.5 font-mono-meta text-xs theme-text mb-4">
+                      <Award className="w-3.5 h-3.5 theme-accent mt-0.5 shrink-0" />
+                      <span>{edu.grade}</span>
                     </p>
 
                     <p className="text-sm theme-text-muted leading-relaxed mb-5">
@@ -140,9 +140,9 @@ const Education = () => {
                   <p className="text-base font-medium theme-primary mb-2">
                     {edu.degree}
                   </p>
-                  <p className="inline-flex items-center gap-1.5 font-mono-meta text-xs theme-text mb-4">
-                    <Award className="w-3.5 h-3.5 theme-accent" />
-                    {edu.grade}
+                  <p className="inline-flex items-start gap-1.5 font-mono-meta text-xs theme-text mb-4">
+                    <Award className="w-3.5 h-3.5 theme-accent mt-0.5 shrink-0" />
+                    <span>{edu.grade}</span>
                   </p>
 
                   <p className="text-sm sm:text-[15px] theme-text-muted leading-relaxed mb-5 max-w-3xl">

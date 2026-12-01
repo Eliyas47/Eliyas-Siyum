@@ -6,6 +6,7 @@
 export const CONTACT_INFO = {
   email: 'eliassiyoum55@gmail.com',
   phone: '+251910937423',
+  phoneDisplay: '+251 910 937 423',
   whatsapp: '+251947216155',
   location: 'Addis Ababa, Ethiopia',
   timezone: 'EAT (UTC+3)',

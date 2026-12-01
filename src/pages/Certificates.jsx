@@ -42,7 +42,7 @@ const Certificates = () => {
           <UniversityImage src={astuImg} alt={certificate.institution} />
 
           <div className="p-6 sm:p-8 grid md:grid-cols-[200px,1fr] gap-6 sm:gap-8 items-start">
-            <div className="w-full max-w-[200px]">
+            <div className="w-full max-w-[200px] mx-auto md:mx-0">
               <div className="overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
                 <img
                   src={graduationPortrait}

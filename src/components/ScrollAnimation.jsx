@@ -3,7 +3,7 @@ import { motion, useAnimation, useInView } from 'framer-motion'
 
 export const ScrollAnimation = ({ children, className }) => {
   const ref = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-100px' })
+  const isInView = useInView(ref, { once: true, margin: '-40px' })
   const controls = useAnimation()
 
   useEffect(() => {
@@ -18,10 +18,10 @@ export const ScrollAnimation = ({ children, className }) => {
       initial="hidden"
       animate={controls}
       variants={{
-        hidden: { opacity: 0, y: 75 },
+        hidden: { opacity: 0, y: 24 },
         visible: { opacity: 1, y: 0 },
       }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className={className}
     >
       {children}

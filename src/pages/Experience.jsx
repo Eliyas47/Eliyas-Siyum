@@ -36,7 +36,9 @@ const Experience = () => {
                       {exp.company}
                     </h2>
                     <p className="font-mono-meta text-xs theme-text-subtle mt-1">
-                      {exp.period} · {exp.type}
+                      {exp.period && exp.period !== exp.type
+                        ? `${exp.period} · ${exp.type}`
+                        : exp.period || exp.type}
                     </p>
                   </div>
                 </div>

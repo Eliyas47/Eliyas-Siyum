@@ -47,7 +47,7 @@ const Footer = () => {
                   className="text-sm theme-text-muted hover:theme-text transition-colors inline-flex items-center gap-2 justify-center sm:justify-start"
                 >
                   <Phone className="w-4 h-4 shrink-0" />
-                  {CONTACT_INFO.phone}
+                  {CONTACT_INFO.phoneDisplay}
                 </a>
               </li>
             </ul>

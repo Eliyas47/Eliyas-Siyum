@@ -19,7 +19,7 @@ const Contact = () => {
 
   const contactInfo = [
     { icon: Mail, label: 'Email', value: CONTACT_INFO.email, link: `mailto:${CONTACT_INFO.email}` },
-    { icon: Phone, label: 'Phone', value: CONTACT_INFO.phone, link: `tel:${CONTACT_INFO.phone}` },
+    { icon: Phone, label: 'Phone', value: CONTACT_INFO.phoneDisplay, link: `tel:${CONTACT_INFO.phone}` },
     { icon: MapPin, label: 'Location', value: CONTACT_INFO.location },
     { icon: Clock, label: 'Time Zone', value: CONTACT_INFO.timezone },
   ]
@@ -124,6 +124,7 @@ const Contact = () => {
                 <input
                   type="text"
                   id="name"
+                  autoComplete="name"
                   required
                   className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors text-sm theme-text"
                   value={formData.name}
@@ -137,6 +138,7 @@ const Contact = () => {
                 <input
                   type="email"
                   id="email"
+                  autoComplete="email"
                   required
                   className="w-full px-3.5 py-2.5 rounded-md bg-[var(--color-bg)] border border-[var(--color-border-strong)] focus:border-[var(--color-primary)] outline-none transition-colors text-sm theme-text"
                   value={formData.email}

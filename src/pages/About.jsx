@@ -57,7 +57,7 @@ const About = () => {
 
       <div className="grid md:grid-cols-[300px,1fr] gap-8 md:gap-12 mt-8 pt-8 border-t border-[var(--color-border)] items-start">
         <ScrollAnimation>
-          <div className="aspect-square overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+          <div className="aspect-square max-w-[260px] mx-auto md:max-w-none overflow-hidden rounded-md border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
             <img
               src={profileImg}
               alt="Eliyas Siyum Biratu"
@@ -117,9 +117,16 @@ const About = () => {
 
       {/* Hairline-divided highlights strip (no floating boxes) */}
       <ScrollAnimation>
-        <div className="mt-14 border-y border-[var(--color-border)] grid sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
-          {achievements.map((a) => (
-            <div key={a.title} className="py-5 sm:px-5 first:sm:pl-0 last:sm:pr-0">
+        <div className="mt-14 border-y border-[var(--color-border)] grid sm:grid-cols-2 lg:grid-cols-4 lg:divide-x divide-[var(--color-border)]">
+          {achievements.map((a, idx) => (
+            <div
+              key={a.title}
+              className={`py-4 sm:py-5 sm:px-5 lg:first:pl-0 lg:last:pr-0 ${
+                idx < achievements.length - 1 ? "border-b sm:border-b-0 border-[var(--color-border)]" : ""
+              } ${idx < 2 ? "sm:border-b lg:border-b-0 border-[var(--color-border)]" : ""} ${
+                idx % 2 === 0 ? "sm:border-r lg:border-r-0 border-[var(--color-border)]" : ""
+              }`}
+            >
               <span className="font-mono-meta text-[11px] uppercase tracking-wider theme-accent block mb-1">
                 {a.label}
               </span>

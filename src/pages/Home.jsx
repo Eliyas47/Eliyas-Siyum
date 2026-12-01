@@ -147,15 +147,15 @@ const Home = () => {
       {/* ─── Hero Section ─── */}
       <section
         id="home"
-        className="scroll-mt-16 pt-28 sm:pt-36 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        className="scroll-mt-16 pt-24 sm:pt-36 pb-16 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
       >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <div className="flex items-center gap-2.5 font-mono-meta text-xs uppercase tracking-[0.2em] theme-text-subtle mb-8">
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)]" />
+          <div className="flex items-start sm:items-center gap-2.5 font-mono-meta text-xs uppercase tracking-[0.2em] theme-text-subtle mb-6 sm:mb-8">
+            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] mt-1 sm:mt-0 shrink-0" />
             <span>Addis Ababa, Ethiopia · Software Engineer</span>
           </div>
 
@@ -179,23 +179,26 @@ const Home = () => {
                 &ldquo;I like building things people actually use.&rdquo;
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 mb-7">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 mb-6 sm:mb-7">
                 <a
                   href={cvPdf}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary text-sm"
+                  className="btn-primary text-sm justify-center whitespace-nowrap px-3 sm:px-5"
                 >
-                  <FileDown className="w-4 h-4" />
-                  Download CV
+                  <FileDown className="w-4 h-4 shrink-0" />
+                  <span>Download CV</span>
                 </a>
-                <a href="#projects" className="btn-secondary text-sm">
-                  Explore Projects
-                  <ArrowRight className="w-4 h-4" />
+                <a
+                  href="#projects"
+                  className="btn-secondary text-sm justify-center whitespace-nowrap px-3 sm:px-5"
+                >
+                  <span>Explore Projects</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium editorial-link"
+                  className="col-span-2 sm:col-span-1 inline-flex items-center justify-center sm:justify-start gap-1.5 px-2 py-2 text-sm font-medium editorial-link"
                 >
                   <Mail className="w-4 h-4" />
                   Contact Me
@@ -217,7 +220,7 @@ const Home = () => {
             </div>
 
             {/* Framed studio portrait */}
-            <div className="w-full max-w-[260px] sm:max-w-[290px] md:ml-auto">
+            <div className="w-full max-w-[260px] sm:max-w-[290px] mx-auto md:mx-0 md:ml-auto">
               <div className="overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-bg-elevated)]">
                 <img
                   src={profilePortrait}
@@ -233,19 +236,21 @@ const Home = () => {
           </div>
 
           {/* Hairline-divided metrics ledger */}
-          <div className="mt-16 border-y border-[var(--color-border)] grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border)]">
+          <div className="mt-12 sm:mt-16 border-y border-[var(--color-border)] grid grid-cols-2 sm:grid-cols-4 sm:divide-x divide-[var(--color-border)]">
             {[
               { href: CONTACT_INFO.github, icon: Github, value: displayRepos, label: "GitHub Repositories" },
               { href: CONTACT_INFO.leetcode, icon: Code2, value: "500+", label: "LeetCode & Codeforces" },
               { href: CONTACT_INFO.linkedin, icon: Linkedin, value: "LinkedIn", label: "Professional Profile" },
               { href: whatsappLink, icon: MessageCircle, value: "WhatsApp", label: "Direct Contact" },
-            ].map((stat) => (
+            ].map((stat, idx) => (
               <a
                 key={stat.label}
                 href={stat.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group py-5 px-3 sm:px-5 flex items-center justify-between hover:bg-[var(--color-accent-soft)] transition-colors"
+                className={`group py-4 sm:py-5 px-3 sm:px-5 flex items-center justify-between gap-2 hover:bg-[var(--color-accent-soft)] transition-colors ${
+                  idx < 2 ? "border-b sm:border-b-0 border-[var(--color-border)]" : ""
+                } ${idx % 2 === 0 ? "border-r sm:border-r-0 border-[var(--color-border)]" : ""}`}
               >
                 <div>
                   <span className="block font-editorial text-xl sm:text-2xl font-semibold theme-text">
@@ -270,7 +275,7 @@ const Home = () => {
       {/* ─── 01 / About Section ─── */}
       <section
         id="about"
-        className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
       >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -352,10 +357,10 @@ const Home = () => {
       {/* ─── 02 / Skills Section ─── */}
       <section
         id="skills"
-        className="scroll-mt-20 py-24 sm:py-32 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
+        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
       >
         <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-8 sm:mb-10">
             <div>
               <p className="section-label">02 · Core Skills</p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
@@ -371,7 +376,7 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 sm:gap-y-10">
             {SKILL_CATEGORIES.map((group, index) => {
               const Icon = group.icon;
               const num = String(index + 1).padStart(2, "0");
@@ -404,7 +409,7 @@ const Home = () => {
       {/* ─── 03 / Experience Section ─── */}
       <section
         id="experience"
-        className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-2">
           <div>
@@ -444,7 +449,9 @@ const Home = () => {
                     {exp.company}
                   </p>
                   <p className="font-mono-meta text-xs theme-accent mt-1">
-                    {exp.period} · {exp.type}
+                    {exp.period && exp.period !== exp.type
+                      ? `${exp.period} · ${exp.type}`
+                      : exp.period || exp.type}
                   </p>
                   <p className="font-mono-meta text-xs theme-text-subtle mt-1">
                     {exp.location}
@@ -491,7 +498,7 @@ const Home = () => {
       {/* ─── 04 / Projects Section ─── */}
       <section
         id="projects"
-        className="scroll-mt-20 py-24 sm:py-32 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
+        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
       >
         <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
@@ -644,7 +651,7 @@ const Home = () => {
       {/* ─── 05 / Education Section ─── */}
       <section
         id="education"
-        className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
           <div>
@@ -723,10 +730,10 @@ const Home = () => {
       {/* ─── 06 / Achievements & Credentials Section ─── */}
       <section
         id="achievements"
-        className="scroll-mt-20 py-24 sm:py-32 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
+        className="scroll-mt-20 py-16 sm:py-28 bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
       >
         <div className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[var(--color-border)] mb-10 sm:mb-12">
             <div>
               <p className="section-label">06 · Achievements &amp; Credentials</p>
               <h2 className="font-editorial text-3xl sm:text-4xl font-semibold theme-text">
@@ -743,7 +750,7 @@ const Home = () => {
           </div>
 
           <div className="grid lg:grid-cols-[260px,1fr] gap-10 lg:gap-14 items-start">
-            <div className="w-full max-w-[260px]">
+            <div className="w-full max-w-[260px] mx-auto lg:mx-0">
               <div className="overflow-hidden rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface)]">
                 <img
                   src={graduationPortrait}
@@ -796,7 +803,7 @@ const Home = () => {
       {/* ─── 07 / Contact Section ─── */}
       <section
         id="contact"
-        className="scroll-mt-20 py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
+        className="scroll-mt-20 py-16 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto"
       >
         <div className="grid lg:grid-cols-[1.2fr,1fr] gap-12 lg:gap-16 items-start">
           <div>
@@ -838,7 +845,7 @@ const Home = () => {
                   href={`tel:${CONTACT_INFO.phone}`}
                   className="text-sm theme-text hover:theme-accent transition-colors"
                 >
-                  +251 910 937 423
+                  {CONTACT_INFO.phoneDisplay}
                 </a>
               </div>
             </div>
