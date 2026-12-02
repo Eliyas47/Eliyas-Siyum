@@ -37,7 +37,7 @@ const searchData = [
     title: 'Education',
     description: 'View my educational background',
     path: '/#education',
-    keywords: ['education', 'university', 'degree', 'school', 'software engineering', 'astu', 'distinction', 'exit exam', 'cgpa', 'matric', 'oda bisil', '475'],
+    keywords: ['education', 'university', 'degree', 'school', 'software engineering', 'astu', 'distinction', 'exit exam', 'cgpa', 'matric', 'oda bisil', 'ejaji', 'jato dirki', '475', '3.75', '97.67', '96.29', '97.5', '93.5', '83'],
   },
   {
     title: 'Achievements',
@@ -157,9 +157,8 @@ const SearchDialog = () => {
                   {results.map((result, index) => (
                     <button
                       key={result.path}
-                      className={`w-full px-4 py-3 text-left hover:bg-[var(--color-accent-soft)] flex items-center justify-between transition-colors ${
-                        index === selectedIndex ? 'bg-[var(--color-accent-soft)]' : ''
-                      }`}
+                      className={`w-full px-4 py-3 text-left hover:bg-[var(--color-accent-soft)] flex items-center justify-between transition-colors ${index === selectedIndex ? 'bg-[var(--color-accent-soft)]' : ''
+                        }`}
                       onClick={() => {
                         navigate(result.path)
                         setIsOpen(false)
@@ -170,9 +169,8 @@ const SearchDialog = () => {
                         <div className="text-xs theme-text-muted mt-0.5">{result.description}</div>
                       </div>
                       <ArrowRight
-                        className={`w-4 h-4 theme-accent ${
-                          index === selectedIndex ? 'opacity-100' : 'opacity-0'
-                        }`}
+                        className={`w-4 h-4 theme-accent ${index === selectedIndex ? 'opacity-100' : 'opacity-0'
+                          }`}
                       />
                     </button>
                   ))}

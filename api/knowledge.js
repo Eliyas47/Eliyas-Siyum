@@ -31,10 +31,16 @@ CV / Resume: Available for download directly on the portfolio ("Download CV" but
    - Academic Metrics: CGPA 3.33 / 4.0, Major GPA 3.47, National Exit Exam 71.25%
    - Focus / Coursework: Backend Systems, Databases, Networking, AI & ML, Microservices & Architecture, Data Structures & Algorithms (DSA), Object-Oriented Programming (OOP), Operating Systems (OS).
    - Listed under Credentials (/certificates): Bachelor of Science in Software Engineering (Distinction, 2026) from ASTU. (No separate third-party vendor certificates are listed on the portfolio.)
-2. Oda Bisil Secondary School — Ethiopia
-   - Grade 12 University Entrance Score: 475 / 700
-   - Grade 10 Matric: 3.75
-   - Grade 8 Certificate: 83 / 100
+2. Oda Bisil Secondary School — Ethiopia (Grades 11–12)
+   - Grade 11 Average: 97.5 / 100 (2nd in class and 2nd across Grade 11–12)
+   - Grade 12 Average: 93.5 / 100 (2nd in class and 2nd across Grade 11–12)
+   - Grade 12 University Entrance Exam: 475 / 700
+3. Ejaji Secondary School — Ethiopia (Grades 9–10)
+   - Grade 9 Average: 97.67 / 100 (1st in class and 3rd across Grade 9 and 10 students)
+   - Grade 10 Average: 96.29 / 100 (1st in class and 2nd across Grade 9 and 10 students)
+   - Grade 10 MoE Matric Certificate: 3.75 / 4.0
+4. Jato Dirki Primary School — Ethiopia (Primary School)
+   - Grade 8 Ministry Certificate: 83 / 100
 
 === WORK EXPERIENCE ===
 1. Software and IT Professional (Super Administrator) — Ola Trading PLC

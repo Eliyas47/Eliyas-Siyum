@@ -27,6 +27,8 @@ import cvPdf from "@/assets/files/cv_pdf/Eliyas_Siyum_Resume.pdf";
 import profilePortrait from "@/assets/profile/Eliyas Siyum profile.png";
 import graduationPortrait from "@/assets/profile/graduation-portrait.jpg";
 import astuCampusImg from "@/assets/education/astu.jpg";
+import odaBisilBanner from "@/assets/education/oda-bisil-banner.jpg";
+import ejajiBanner from "@/assets/education/ejaji-banner.jpg";
 import { CONTACT_INFO, OFFICE_HOURS } from "@/config/contact";
 import { useNavigation } from "../context/NavigationContext";
 import { SKILL_CATEGORIES } from "@/data/skills";
@@ -66,11 +68,11 @@ const ACHIEVEMENTS = [
     linkLabel: "leetcode.com/u/Eliyas23",
   },
   {
-    code: "SECONDARY",
-    title: "Oda Bisil Honors",
-    metric: "475/700 Entrance · 3.75 Matric",
+    code: "SECONDARY & PRIMARY",
+    title: "Ejaji & Oda Bisil Honors",
+    metric: "97.67% Gr 9 · 97.5% Gr 11 · 475/700",
     detail:
-      "Scored 475/700 on the Grade 12 university entrance exam, 3.75 on Grade 10 matric, and 83/100 on Grade 8 certificate.",
+      "1st in class at Ejaji Secondary School (Gr 9 avg 97.67/100, Gr 10 avg 96.29/100, Matric 3.75/4.0), 2nd in class & cohort at Oda Bisil (Gr 11 avg 97.5/100, Gr 12 avg 93.5/100, Entrance 475/700), and 83/100 Grade 8 Ministry Certificate at Jato Dirki Primary School.",
   },
 ];
 
@@ -80,11 +82,10 @@ const LinedSection = ({ id, elevated = false, seed = 1, children }) => {
     <section
       id={id}
       ref={sectionRef}
-      className={`relative overflow-hidden scroll-mt-20 py-16 sm:py-28 ${
-        elevated
+      className={`relative overflow-hidden scroll-mt-20 py-16 sm:py-28 ${elevated
           ? "bg-[var(--color-bg-elevated)] border-y border-[var(--color-border)]"
           : ""
-      }`}
+        }`}
     >
       <SectionLinedAnimation containerRef={sectionRef} seed={seed} />
       <div className="relative z-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
@@ -310,9 +311,8 @@ const Home = () => {
                 href={stat.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group py-4 sm:py-5 px-3 sm:px-5 flex items-center justify-between gap-2 hover:bg-[var(--color-accent-soft)] transition-colors ${
-                  idx < 2 ? "border-b sm:border-b-0 border-[var(--color-border)]" : ""
-                } ${idx % 2 === 0 ? "border-r sm:border-r-0 border-[var(--color-border)]" : ""}`}
+                className={`group py-4 sm:py-5 px-3 sm:px-5 flex items-center justify-between gap-2 hover:bg-[var(--color-accent-soft)] transition-colors ${idx < 2 ? "border-b sm:border-b-0 border-[var(--color-border)]" : ""
+                  } ${idx % 2 === 0 ? "border-r sm:border-r-0 border-[var(--color-border)]" : ""}`}
               >
                 <div>
                   <span className="block font-editorial text-xl sm:text-2xl font-semibold theme-text">
@@ -461,11 +461,10 @@ const Home = () => {
               {/* Timeline node on the vertical spine */}
               <span
                 aria-hidden="true"
-                className={`absolute -left-[31px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full ring-4 ring-[var(--color-bg)] ${
-                  idx === 0
+                className={`absolute -left-[31px] sm:-left-[43px] top-1.5 w-3 h-3 rounded-full ring-4 ring-[var(--color-bg)] ${idx === 0
                     ? "bg-[var(--color-accent)]"
                     : "bg-[var(--color-primary)]"
-                }`}
+                  }`}
               />
 
               <div className="flex items-start gap-3.5">
@@ -678,7 +677,7 @@ const Home = () => {
           linkLabel="Full education page"
         />
 
-        <div className="grid lg:grid-cols-[1.2fr,1fr] gap-10 lg:gap-14 items-start">
+        <div className="grid lg:grid-cols-[1.1fr,1fr] gap-10 lg:gap-14 items-start">
           <div className="min-w-0">
             <div className="border border-[var(--color-border)] rounded-md overflow-hidden mb-6">
               <UniversityImage
@@ -706,30 +705,84 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="min-w-0 space-y-8 pt-2">
-            <div className="border-t-2 border-[var(--color-primary)] pt-5">
-              <p className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-1.5">
-                Secondary Education
+          <div className="min-w-0 space-y-10">
+            {/* Oda Bisil Secondary School (Grades 11–12) */}
+            <div className="min-w-0">
+              <div className="border border-[var(--color-border)] rounded-md overflow-hidden mb-5">
+                <UniversityImage
+                  src={odaBisilBanner}
+                  alt="Oda Bisil Secondary School — Grades 11–12"
+                  isGraphicBanner
+                />
+              </div>
+              <div className="border-t-2 border-[var(--color-primary)] pt-4">
+                <p className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-1">
+                  Preparatory · Grades 11–12
+                </p>
+                <h3 className="font-editorial text-2xl font-semibold theme-text mb-3">
+                  Oda Bisil Secondary School
+                </h3>
+                <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] text-sm">
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">Grade 11 (2nd in Class &amp; Gr 11–12)</span>
+                    <span className="font-mono-meta theme-text font-medium">97.5 / 100</span>
+                  </div>
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">Grade 12 (2nd in Class &amp; Gr 11–12)</span>
+                    <span className="font-mono-meta theme-text font-medium">93.5 / 100</span>
+                  </div>
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">University Entrance Exam</span>
+                    <span className="font-mono-meta theme-text font-medium">475 / 700</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Ejaji Secondary School (Grades 9–10) */}
+            <div className="min-w-0">
+              <div className="border border-[var(--color-border)] rounded-md overflow-hidden mb-5">
+                <UniversityImage
+                  src={ejajiBanner}
+                  alt="Ejaji Secondary School — Grades 9–10"
+                  isGraphicBanner
+                />
+              </div>
+              <div className="border-t-2 border-[var(--color-primary)] pt-4">
+                <p className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-1">
+                  Secondary · Grades 9–10
+                </p>
+                <h3 className="font-editorial text-2xl font-semibold theme-text mb-3">
+                  Ejaji Secondary School
+                </h3>
+                <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] text-sm">
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">Grade 9 (1st in Class · 3rd in Gr 9–10)</span>
+                    <span className="font-mono-meta theme-text font-medium">97.67 / 100</span>
+                  </div>
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">Grade 10 (1st in Class · 2nd in Gr 9–10)</span>
+                    <span className="font-mono-meta theme-text font-medium">96.29 / 100</span>
+                  </div>
+                  <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="theme-text-muted">Grade 10 MoE Matric Certificate</span>
+                    <span className="font-mono-meta theme-text font-medium">3.75 / 4.0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Jato Dirki Primary School (Grades 1–8) */}
+            <div className="border-t-2 border-[var(--color-border-strong)] pt-4">
+              <p className="font-mono-meta text-xs uppercase tracking-wider theme-text-subtle mb-1">
+                Primary School · Grades 1–8
               </p>
-              <h3 className="font-editorial text-2xl font-semibold theme-text mb-2">
-                Oda Bisil Secondary School
+              <h3 className="font-editorial text-xl font-semibold theme-text mb-3">
+                Jato Dirki Primary School
               </h3>
-              <p className="text-sm theme-text-muted leading-relaxed mb-4">
-                Completed secondary education with strong results across national
-                examinations, establishing the analytical foundation for software
-                engineering.
-              </p>
               <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] text-sm">
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="theme-text-muted">Grade 12 Entrance Score</span>
-                  <span className="font-mono-meta theme-text font-medium">475 / 700</span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="theme-text-muted">Grade 10 Matric</span>
-                  <span className="font-mono-meta theme-text font-medium">3.75</span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <span className="theme-text-muted">Grade 8 Certificate</span>
+                <div className="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="theme-text-muted">Grade 8 Ministry Certificate</span>
                   <span className="font-mono-meta theme-text font-medium">83 / 100</span>
                 </div>
               </div>

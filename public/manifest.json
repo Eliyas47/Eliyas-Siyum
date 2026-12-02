@@ -1,11 +1,11 @@
 {
-  "id": "/",
+  "id": "/?v=2026",
   "name": "Eliyas Siyum - Software Engineer Portfolio",
   "short_name": "Eliyas Siyum",
   "description": "Portfolio of Eliyas Siyum Biratu — Software Engineer specializing in Java Spring Boot, Django, FastAPI, Laravel, React, Next.js, Linux, and network security.",
   "start_url": "/",
   "scope": "/",
-  "display": "browser",
+  "display": "standalone",
   "background_color": "#0b1524",
   "theme_color": "#0b1524",
   "orientation": "portrait-primary",
